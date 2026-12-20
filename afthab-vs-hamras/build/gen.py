@@ -242,48 +242,63 @@ ham_js = "\n".join(hj) + "\n" + cap_js + f'\n    stamp("#h-ok .ci", {ham_verdict
 
 
 # ---------------------------------------------------------------- AFTHAB
-A_SRC = aft["range"]  # [start, end] in the original 2-min clip
-A_DUR = r2((A_SRC[1] - A_SRC[0]) / RATE)
-acap = []
-al = aft["lines"]
-for i, (t, a, b, c) in enumerate(al):
-    s = r2((t - A_SRC[0]) / RATE)
-    e = r2((al[i + 1][0] - A_SRC[0]) / RATE) if i + 1 < len(al) else A_DUR
-    acap.append((s + 0.05, e - 0.05, a, b, c))
-acap_html, acap_js = caption_blocks("a", acap, A_DUR, ("kn", "ml"))
-bars = '<div id="a-bars" class="abs" style="left:0;top:0;width:860px;height:200px">' + "".join(
-    f'<div class="bar" style="left:{60 + i * 17}px"></div>' for i in range(28)
-) + "</div>"
-bar_js = "\n".join(
-    f'    tl.fromTo("#a-bars .bar:nth-child({i + 1})", {{ scaleY: 0.2 }}, {{ scaleY: {0.5 + ((i * 37) % 11) / 20:.2f}, duration: {0.22 + ((i * 13) % 7) / 40:.3f}, ease: "sine.inOut", repeat: {int(A_DUR / (0.22 + ((i * 13) % 7) / 40))}, yoyo: true }}, 0);'
-    for i in range(28)
-)
-aft_cards = []
-for i, (s, e, ml, en, kn) in enumerate(aft["cards"]):
-    s2, e2 = r2((s - A_SRC[0]) / RATE), r2((e - A_SRC[0]) / RATE)
-    aft_cards.append((f"a-k{i}", s2, e2, ml, en, kn))
-aft_card_html = "\n".join(
-    f'    <div id="{cid}" class="clip abs" style="left:110px;top:560px;width:860px" data-start="{s}" data-duration="{r2(e - s)}" data-track-index="4"><div class="ci tag white" style="padding:14px 30px;text-align:center;width:860px">'
-    f'<div class="kn" style="font-size:40px">{E(kn)}</div><div class="en" style="font-size:28px">{E(en)}</div><div class="ml" style="font-size:34px">{E(ml)}</div></div></div>'
-    for cid, s, e, ml, en, kn in aft_cards
-)
-aft_card_js = "\n".join(
-    f'    pop("#{cid} .ci", {s}, {(-2 if j % 2 else 2)}); out("#{cid} .ci", {e});'
-    for j, (cid, s, e, *_r) in enumerate(aft_cards)
-)
-aft_extra = """
-  #a-wave { left:110px; top:330px; width:860px; height:200px; }
-  #a-wave .bar { position:absolute; bottom:30px; width:14px; height:120px; background:#c8202a; border-radius:7px; transform-origin:50% 100%; }
+# Afthab is split in two parts: part 1 opens the film, part 2 follows Hamras.
+A_SPLIT = 24.3
+
+
+def make_aft(p, src, final_stamp):
+    dur = r2((src[1] - src[0]) / RATE)
+    al = [l for l in aft["lines"] if src[0] - 0.01 <= l[0] < src[1]]
+    acap = []
+    for i, (t, a, b, c) in enumerate(al):
+        s = r2((t - src[0]) / RATE)
+        e = r2((al[i + 1][0] - src[0]) / RATE) if i + 1 < len(al) else dur
+        acap.append((s + 0.05, e - 0.05, a, b, c))
+    cap_html, cap_js = caption_blocks(p, acap, dur, ("kn", "ml"))
+    bars = f'<div id="{p}-bars" class="abs" style="left:0;top:0;width:860px;height:200px">' + "".join(
+        f'<div class="bar" style="left:{60 + i * 17}px"></div>' for i in range(28)
+    ) + "</div>"
+    bjs = "\n".join(
+        f'    tl.fromTo("#{p}-bars .bar:nth-child({i + 1})", {{ scaleY: 0.2 }}, {{ scaleY: {0.5 + ((i * 37) % 11) / 20:.2f}, duration: {0.22 + ((i * 13) % 7) / 40:.3f}, ease: "sine.inOut", repeat: {int(dur / (0.22 + ((i * 13) % 7) / 40))}, yoyo: true }}, 0);'
+        for i in range(28)
+    )
+    cards = []
+    for i, (s, e, ml, en, kn) in enumerate(aft["cards"]):
+        if not (src[0] - 0.01 <= s < src[1]):
+            continue
+        cards.append((f"{p}-k{i}", r2((s - src[0]) / RATE), r2((min(e, src[1]) - src[0]) / RATE), ml, en, kn))
+    card_html = "\n".join(
+        f'    <div id="{cid}" class="clip abs" style="left:110px;top:560px;width:860px" data-start="{s}" data-duration="{r2(e - s)}" data-track-index="4"><div class="ci tag white" style="padding:14px 30px;text-align:center;width:860px">'
+        f'<div class="kn" style="font-size:40px">{E(kn)}</div><div class="en" style="font-size:28px">{E(en)}</div><div class="ml" style="font-size:34px">{E(ml)}</div></div></div>'
+        for cid, s, e, ml, en, kn in cards
+    )
+    card_js = "\n".join(
+        f'    pop("#{cid} .ci", {s}, {(-2 if j % 2 else 2)}); out("#{cid} .ci", {e});'
+        for j, (cid, s, e, *_r) in enumerate(cards)
+    )
+    extra = f"""
+  #{p}-wave {{ left:110px; top:330px; width:860px; height:200px; }}
+  #{p}-wave .bar {{ position:absolute; bottom:30px; width:14px; height:120px; background:#c8202a; border-radius:7px; transform-origin:50% 100%; }}
 """
-aft_body = f"""
-    <audio id="a-audio" class="clip" data-start="0" data-duration="{A_DUR}" data-track-index="2" data-media-start="{A_SRC[0]}" data-playback-rate="{RATE}" data-volume="1.6" src="assets/afthab.m4a"></audio>
-    <div id="a-wave" class="abs note"><div class="abs tag black en" style="left:40px;top:-26px;font-size:28px">AUDIO · ಧ್ವನಿ</div><div class="abs stamp" data-layout-allow-overlap style="left:560px;top:50px;rotate:-6deg"><div class="ml" style="font-size:40px">നിലപാട്?</div><div class="en" style="font-size:28px">HIS STAND?</div></div>{bars}</div>
-    {frame_html("a", '<img class="pic" src="assets/afthab.jpg" alt="">', "Afthab Sir", "TARBIYA · MANGALORE VERSION")}
-    <div id="a-sum" class="abs" style="left:40px;top:772px"><div class="tag black en" style="font-size:28px;font-weight:500">SUMMARY · ಸಾರಾಂಶ · സംഗ്രഹം</div></div>
-    <div id="a-no" class="clip abs center" style="top:548px" data-start="{r2(A_DUR - 3.6)}" data-duration="3.6" data-track-index="6"><div class="ci"><div class="stamp" data-layout-allow-overlap style="display:inline-block;border-width:10px;padding:14px 36px"><div class="kn" style="font-size:52px">ನಿಲುವು ಹೇಳಿಲ್ಲ ✗</div><div class="ml" style="font-size:44px">നിലപാട് പറഞ്ഞില്ല</div><div class="en" style="font-size:36px">STAND NOT STATED</div></div></div></div>
-{aft_card_html}
-{acap_html}"""
-aft_js = bar_js + "\n" + aft_card_js + "\n" + acap_js + f'\n    stamp("#a-no .ci", {r2(A_DUR - 3.6)}, -6);'
+    stamp_html = ""
+    js = bjs + "\n" + card_js + "\n" + cap_js
+    if final_stamp:
+        stamp_html = f'    <div id="{p}-no" class="clip abs center" style="top:548px" data-start="{r2(dur - 3.6)}" data-duration="3.6" data-track-index="6"><div class="ci"><div class="stamp" data-layout-allow-overlap style="display:inline-block;border-width:10px;padding:14px 36px"><div class="kn" style="font-size:52px">ನಿಲುವು ಹೇಳಿಲ್ಲ ✗</div><div class="ml" style="font-size:44px">നിലപാട് പറഞ്ഞില്ല</div><div class="en" style="font-size:36px">STAND NOT STATED</div></div></div></div>'
+        js += f'\n    stamp("#{p}-no .ci", {r2(dur - 3.6)}, -6);'
+    body = f"""
+    <audio id="{p}-audio" class="clip" data-start="0" data-duration="{dur}" data-track-index="2" data-media-start="{src[0]}" data-playback-rate="{RATE}" data-volume="1.6" src="assets/afthab.m4a"></audio>
+    <div id="{p}-wave" class="abs note"><div class="abs tag black en" style="left:40px;top:-26px;font-size:28px">AUDIO · ಧ್ವನಿ</div><div class="abs stamp" data-layout-allow-overlap style="left:560px;top:50px;rotate:-6deg"><div class="ml" style="font-size:40px">നിലപാട്?</div><div class="en" style="font-size:28px">HIS STAND?</div></div>{bars}</div>
+    {frame_html(p, '<img class="pic" src="assets/afthab.jpg" alt="">', "Afthab Sir", "TARBIYA · MANGALORE VERSION")}
+    <div id="{p}-sum" class="abs" style="left:40px;top:772px"><div class="tag black en" style="font-size:28px;font-weight:500">SUMMARY · ಸಾರಾಂಶ · സംഗ്രഹം</div></div>
+{stamp_html}
+{card_html}
+{cap_html}"""
+    return dur, body, js, extra
+
+
+A1_DUR, aft1_body, aft1_js, aft1_extra = make_aft("a1", [aft["range"][0], A_SPLIT], False)
+A2_DUR, aft2_body, aft2_js, aft2_extra = make_aft("a2", [A_SPLIT, aft["range"][1]], True)
+A_DUR = r2(A1_DUR + A2_DUR)
 
 # ---------------------------------------------------------------- COVER
 COVER = 5.5
@@ -397,13 +412,14 @@ bg_body = """
 # ---------------------------------------------------------------- assemble
 order = [
     ("cover", COVER, cover_body, cover_js, cover_extra),
+    ("afthab1", A1_DUR, aft1_body, aft1_js, aft1_extra),
     ("hamras", HAM_DUR, ham_body, ham_js, ""),
-    ("afthab", A_DUR, aft_body, aft_js, aft_extra),
+    ("afthab2", A2_DUR, aft2_body, aft2_js, aft2_extra),
     ("verdict", VERDICT, ver_body, ver_js, ""),
     ("quest", QUEST, quest_body, quest_js, ""),
     ("ending", END, end_body, end_js, ""),
 ]
-prefix = {"cover": "cv", "hamras": "h", "afthab": "a", "verdict": "v", "quest": "q", "ending": "e"}
+prefix = {"cover": "cv", "hamras": "h", "afthab1": "a1", "afthab2": "a2", "verdict": "v", "quest": "q", "ending": "e"}
 os.makedirs(os.path.join(ROOT, "compositions"), exist_ok=True)
 t = 0.0
 hosts = []
