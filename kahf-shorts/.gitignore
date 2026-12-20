@@ -1,0 +1,7 @@
+src/
+__pycache__/
+part-*/.hyperframes/
+part-*/renders/
+part-*/assets/footage.mp4
+part-*/assets/voice.m4a
+part-*/assets/sfx.wav

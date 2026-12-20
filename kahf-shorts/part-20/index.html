@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+
+    @font-face { font-family: "Cond HF"; font-weight: 900; src: url("assets/fonts/roboto-condensed-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-201D, U+2026; }
+    @font-face { font-family: "Cond HF"; font-weight: 900; src: url("assets/fonts/roboto-condensed-latin-ext-900-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+    @font-face { font-family: "Oswald HF"; font-weight: 600; src: url("assets/fonts/oswald-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-201D, U+2026; }
+    @font-face { font-family: "Oswald HF"; font-weight: 600; src: url("assets/fonts/oswald-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+    @font-face { font-family: "Amiri HF"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC; }
+    @font-face { font-family: "Amiri HF"; font-weight: 700; src: url("assets/fonts/amiri-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #073f4a; }
+      #root { position: relative; width: 100%; height: 100%; background: #073f4a; }
+      #ground { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #strip { position: absolute; left: 0; top: 1545px; width: 1080px; height: 375px; background: #021a20; border-top: 4px solid #f0c64f; z-index: 1; }
+      #socials { position: absolute; left: 60px; top: 1752px; width: 960px; height: 82px; mix-blend-mode: screen; z-index: 2; }
+      #head { position: absolute; left: 60px; top: 250px; width: 960px; height: 110px; z-index: 7; }
+      #head-logo { position: absolute; left: 0; top: 0; width: 110px; height: 110px; border-radius: 50%; box-shadow: 0 0 0 4px #f0c64f, 0 8px 18px rgba(0,0,0,0.5); }
+      #head-shorts { position: absolute; left: 132px; top: 22px; padding: 6px 18px 8px; border-radius: 10px; background: #b8281d; color: #fff;
+        font-family: "Cond HF", sans-serif; font-weight: 900; font-size: 44px; letter-spacing: 0.06em; box-shadow: 0 8px 16px rgba(0,0,0,0.4); }
+      #head-series { position: absolute; left: 330px; top: 22px; padding: 6px 20px 8px; border-radius: 10px; border: 2px solid #f0c64f;
+        background: linear-gradient(160deg, #0c6676, #073f4a); color: #fff4d6; font-family: "Oswald HF", sans-serif; font-weight: 600;
+        font-size: 38px; letter-spacing: 0.05em; box-shadow: 0 8px 16px rgba(0,0,0,0.4); white-space: nowrap; }
+      #head-series b { color: #f0c64f; font-weight: 600; }
+      #photo { position: absolute; left: 34px; top: 1186px; width: 440px; height: 420px; z-index: 6; }
+      #win { position: absolute; left: 0; top: 0; width: 440px; height: 420px; overflow: hidden; background: #073f4a; border: 5px solid #f0c64f; border-radius: 22px;
+        box-shadow: 0 0 0 9px rgba(2, 26, 32, 0.95), 0 0 0 12px #f0c64f, 0 24px 50px rgba(0, 0, 0, 0.6); }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 32%; }
+      #footage, #footlast { position: absolute; left: 0; top: 0; width: 430px; height: 430px; object-fit: cover; }
+      #logo { position: absolute; left: 360px; top: 336px; width: 130px; height: 130px; border-radius: 50%; box-shadow: 0 0 0 4px #f0c64f, 0 8px 18px rgba(0,0,0,0.5); }
+      #name { position: absolute; left: 540px; top: 1262px; z-index: 6; }
+      #name-1 { display: inline-block; padding: 8px 20px 10px; font-family: "Cond HF", sans-serif; font-weight: 900; font-size: 48px;
+        background: linear-gradient(160deg, #0c6676, #073f4a); color: #fff4d6; border: 2px solid #f0c64f; border-radius: 10px; box-shadow: 0 10px 22px rgba(0,0,0,0.5); }
+      #name-2 { display: inline-block; margin: 12px 0 0 90px; padding: 0 26px 4px; font-family: "Amiri HF", serif; font-weight: 700; font-size: 46px;
+        background: linear-gradient(160deg, #f8dc82, #d6a63a); color: #073f4a; border-radius: 10px; box-shadow: 0 10px 22px rgba(0,0,0,0.5); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="89.02" data-width="1080" data-height="1920">
+      <img id="ground" src="assets/img/ground.jpg" alt="" />
+      <div id="strip"></div>
+      <img id="socials" src="assets/img/socials.png" alt="YouTube and Instagram: ALNOORMEDIAKSA. Facebook: KSA RIYADH UNIT" />
+      <div id="head">
+        <img id="head-logo" src="assets/img/ksa-logo.png" alt="Karnataka Salafi Association, Riyadh Unit" />
+        <div id="head-shorts">SHORTS</div>
+        <div id="head-series">AL-KAHF SERIES · <b>PART 20</b></div>
+      </div>
+      <div id="photo" data-layout-allow-overlap>
+        <div id="win">
+          <div id="cam">
+            <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="86.22" data-track-index="1" muted playsinline></video>
+            <img id="footlast" class="clip" src="assets/img/foot-last.jpg" alt="" data-start="86.22" data-duration="2.8" data-track-index="1" />
+          </div>
+        </div>
+        <img id="logo" src="assets/img/ksa-logo.png" alt="Karnataka Salafi Association logo" />
+      </div>
+      <div id="name">
+        <div id="name-1">Abu Mussab Al Aqari</div><br />
+        <div id="name-2" lang="ar" dir="rtl">حفظه الله</div>
+      </div>
+      <audio id="voice" src="assets/voice.m4a" data-start="0" data-duration="86.22" data-track-index="3"></audio>
+      <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="89.02" data-track-index="4" data-volume="0.7"></audio>
+      <div id="b1" data-composition-id="b1" data-composition-src="compositions/b1.html" data-start="0.0" data-duration="2.76" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="b2" data-composition-id="b2" data-composition-src="compositions/b2.html" data-start="2.78" data-duration="9.62" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="b3" data-composition-id="b3" data-composition-src="compositions/b3.html" data-start="12.42" data-duration="35.02" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="b4" data-composition-id="b4" data-composition-src="compositions/b4.html" data-start="47.46" data-duration="11.24" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="v1" data-composition-id="v1" data-composition-src="compositions/v1.html" data-start="58.72" data-duration="27.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="86.22" data-duration="2.8" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="86.22" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:8"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#head", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.1);
+      tl.fromTo("#head-shorts", { scale: 1 }, { keyframes: [{ scale: 1.12, duration: 0.18 }, { scale: 1, duration: 0.3 }], immediateRender: false }, 0.7);
+      tl.set("#cam", { scale: 1.08, y: 0 }, 0);
+      tl.to("#cam", { scale: 1.08, y: 0, duration: 0.35, ease: "power3.out" }, 0.0);
+      tl.to("#cam", { scale: 1.13, duration: 2.26, ease: "sine.inOut" }, 0.36);
+      tl.to("#cam", { scale: 1.2, y: -8, duration: 0.35, ease: "power3.out" }, 2.78);
+      tl.to("#cam", { scale: 1.26, duration: 9.12, ease: "sine.inOut" }, 3.14);
+      tl.to("#cam", { scale: 1.08, y: 0, duration: 0.35, ease: "power3.out" }, 12.42);
+      tl.to("#cam", { scale: 1.13, duration: 34.52, ease: "sine.inOut" }, 12.78);
+      tl.to("#cam", { scale: 1.2, y: -8, duration: 0.35, ease: "power3.out" }, 47.46);
+      tl.to("#cam", { scale: 1.26, duration: 10.74, ease: "sine.inOut" }, 47.82);
+      tl.to("#cam", { scale: 1.08, y: 0, duration: 0.35, ease: "power3.out" }, 58.72);
+      tl.to("#cam", { scale: 1.13, duration: 27.0, ease: "sine.inOut" }, 59.08);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

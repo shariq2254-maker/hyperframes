@@ -1,0 +1,85 @@
+<template>
+  <style>
+
+    @font-face { font-family: "Cond HF"; font-weight: 900; src: url("assets/fonts/roboto-condensed-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-201D, U+2026; }
+    @font-face { font-family: "Cond HF"; font-weight: 900; src: url("assets/fonts/roboto-condensed-latin-ext-900-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+    @font-face { font-family: "Oswald HF"; font-weight: 600; src: url("assets/fonts/oswald-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2013-201D, U+2026; }
+    @font-face { font-family: "Oswald HF"; font-weight: 600; src: url("assets/fonts/oswald-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+    @font-face { font-family: "Amiri HF"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC; }
+    @font-face { font-family: "Amiri HF"; font-weight: 700; src: url("assets/fonts/amiri-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 80px; width: 860px; bottom: 760px; overflow: visible; }
+    .cap-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 12px 14px; }
+    .chip { display: inline-block; opacity: 0; padding: 4px 18px 8px; font-family: "Cond HF", sans-serif; font-weight: 900;
+      font-size: 74px; line-height: 1.02; border-radius: 16px; color: #0f2457; background: linear-gradient(170deg, #fffaf0, #eee5d0);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45); }
+    .chip.em { background: linear-gradient(170deg, #f7d5c7, #c98c76); box-shadow: 0 10px 22px rgba(0,0,0,0.45), 0 0 26px rgba(240,198,79,0.55); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap0" class="clip cap" data-start="0.120" data-duration="0.380" data-track-index="0"><div class="cap-row"><span id="c0-0" class="chip" data-t="0.200">Do</span><span id="c0-1" class="chip" data-t="0.280">you</span><span id="c0-2" class="chip" data-t="0.400">want</span></div></div>
+    <div id="cap1" class="clip cap" data-start="0.520" data-duration="0.420" data-track-index="0"><div class="cap-row"><span id="c1-0" class="chip" data-t="0.600">to</span><span id="c1-1" class="chip" data-t="0.700">know</span><span id="c1-2" class="chip" data-t="0.860">who</span></div></div>
+    <div id="cap2" class="clip cap" data-start="0.960" data-duration="0.520" data-track-index="0"><div class="cap-row"><span id="c2-0" class="chip" data-t="1.040">are</span><span id="c2-1" class="chip" data-t="1.180">the</span><span id="c2-2" class="chip" data-t="1.300">biggest</span></div></div>
+    <div id="cap3" class="clip cap" data-start="1.500" data-duration="0.960" data-track-index="0"><div class="cap-row"><span id="c3-0" class="chip em" data-t="1.580">losers</span><span id="c3-1" class="chip" data-t="2.160">in</span><span id="c3-2" class="chip" data-t="2.460">the</span></div></div>
+    <div id="cap4" class="clip cap" data-start="2.480" data-duration="0.440" data-track-index="0"><div class="cap-row"><span id="c4-0" class="chip" data-t="2.560">world?</span></div></div>
+    <div id="cap5" class="clip cap" data-start="2.940" data-duration="0.560" data-track-index="0"><div class="cap-row"><span id="c5-0" class="chip" data-t="3.020">Today</span><span id="c5-1" class="chip" data-t="3.200">they</span><span id="c5-2" class="chip" data-t="3.380">speak</span></div></div>
+    <div id="cap6" class="clip cap" data-start="3.520" data-duration="1.120" data-track-index="0"><div class="cap-row"><span id="c6-0" class="chip" data-t="3.600">about</span><span id="c6-1" class="chip em" data-t="3.820">losers.</span></div></div>
+    <div id="cap7" class="clip cap" data-start="4.660" data-duration="0.380" data-track-index="0"><div class="cap-row"><span id="c7-0" class="chip" data-t="4.740">Do</span><span id="c7-1" class="chip" data-t="4.740">you</span><span id="c7-2" class="chip" data-t="4.920">want</span></div></div>
+    <div id="cap8" class="clip cap" data-start="5.060" data-duration="0.500" data-track-index="0"><div class="cap-row"><span id="c8-0" class="chip" data-t="5.140">to</span><span id="c8-1" class="chip" data-t="5.260">know</span><span id="c8-2" class="chip" data-t="5.360">Allah,</span></div></div>
+    <div id="cap9" class="clip cap" data-start="5.580" data-duration="0.200" data-track-index="0"><div class="cap-row"><span id="c9-0" class="chip" data-t="5.660">Salli?</span></div></div>
+    <div id="cap10" class="clip cap" data-start="5.800" data-duration="0.300" data-track-index="0"><div class="cap-row"><span id="c10-0" class="chip" data-t="5.880">Do</span><span id="c10-1" class="chip" data-t="5.940">you</span><span id="c10-2" class="chip" data-t="6.040">want</span></div></div>
+    <div id="cap11" class="clip cap" data-start="6.120" data-duration="0.320" data-track-index="0"><div class="cap-row"><span id="c11-0" class="chip" data-t="6.200">to</span><span id="c11-1" class="chip" data-t="6.300">know</span><span id="c11-2" class="chip" data-t="6.420">who</span></div></div>
+    <div id="cap12" class="clip cap" data-start="6.460" data-duration="0.320" data-track-index="0"><div class="cap-row"><span id="c12-0" class="chip" data-t="6.540">are</span><span id="c12-1" class="chip" data-t="6.620">the</span><span id="c12-2" class="chip" data-t="6.660">biggest</span></div></div>
+    <div id="cap13" class="clip cap" data-start="6.800" data-duration="0.620" data-track-index="0"><div class="cap-row"><span id="c13-0" class="chip em" data-t="6.880">losers</span><span id="c13-1" class="chip" data-t="7.220">in</span><span id="c13-2" class="chip" data-t="7.440">the</span></div></div>
+    <div id="cap14" class="clip cap" data-start="7.440" data-duration="1.000" data-track-index="0"><div class="cap-row"><span id="c14-0" class="chip" data-t="7.520">world?</span></div></div>
+    <div id="cap15" class="clip cap" data-start="8.520" data-duration="1.580" data-track-index="0"><div class="cap-row"><span id="c15-0" class="chip" data-t="8.600">الذين</span><span id="c15-1" class="chip" data-t="9.040">الضل</span><span id="c15-2" class="chip" data-t="9.480">ساعيهم</span></div></div>
+    <div id="cap16" class="clip cap" data-start="10.120" data-duration="1.040" data-track-index="0"><div class="cap-row"><span id="c16-0" class="chip" data-t="10.200">في</span><span id="c16-1" class="chip" data-t="10.440">الحيات</span><span id="c16-2" class="chip" data-t="10.840">الدنيا.</span></div></div>
+    <div id="cap17" class="clip cap" data-start="11.180" data-duration="0.960" data-track-index="0"><div class="cap-row"><span id="c17-0" class="chip" data-t="11.260">Those</span><span id="c17-1" class="chip" data-t="11.440">whose</span><span id="c17-2" class="chip" data-t="11.800">effort</span></div></div>
+    <div id="cap18" class="clip cap" data-start="12.160" data-duration="0.520" data-track-index="0"><div class="cap-row"><span id="c18-0" class="chip" data-t="12.240">in</span><span id="c18-1" class="chip" data-t="12.440">this</span><span id="c18-2" class="chip" data-t="12.560">worldly</span></div></div>
+    <div id="cap19" class="clip cap" data-start="12.700" data-duration="1.060" data-track-index="0"><div class="cap-row"><span id="c19-0" class="chip" data-t="12.780">life</span><span id="c19-1" class="chip" data-t="13.240">has</span><span id="c19-2" class="chip" data-t="13.620">gone</span></div></div>
+    <div id="cap20" class="clip cap" data-start="13.780" data-duration="1.140" data-track-index="0"><div class="cap-row"><span id="c20-0" class="chip em" data-t="13.860">astray.</span></div></div>
+    <div id="cap21" class="clip cap" data-start="15.020" data-duration="0.800" data-track-index="0"><div class="cap-row"><span id="c21-0" class="chip" data-t="15.100">But</span><span id="c21-1" class="chip" data-t="15.260">here&#x27;s</span><span id="c21-2" class="chip" data-t="15.720">the</span></div></div>
+    <div id="cap22" class="clip cap" data-start="15.840" data-duration="1.560" data-track-index="0"><div class="cap-row"><span id="c22-0" class="chip em" data-t="15.920">scariest</span><span id="c22-1" class="chip" data-t="16.900">part.</span></div></div>
+    <div id="cap23" class="clip cap" data-start="17.420" data-duration="0.620" data-track-index="0"><div class="cap-row"><span id="c23-0" class="chip" data-t="17.500">The</span><span id="c23-1" class="chip" data-t="17.560">scary</span><span id="c23-2" class="chip" data-t="17.860">part</span></div></div>
+    <div id="cap24" class="clip cap" data-start="18.060" data-duration="0.440" data-track-index="0"><div class="cap-row"><span id="c24-0" class="chip" data-t="18.140">is</span><span id="c24-1" class="chip" data-t="18.280">not</span><span id="c24-2" class="chip" data-t="18.420">the</span></div></div>
+    <div id="cap25" class="clip cap" data-start="18.520" data-duration="0.400" data-track-index="0"><div class="cap-row"><span id="c25-0" class="chip" data-t="18.600">fact</span><span id="c25-1" class="chip" data-t="18.720">that</span><span id="c25-2" class="chip" data-t="18.920">they</span></div></div>
+    <div id="cap26" class="clip cap" data-start="18.940" data-duration="0.560" data-track-index="0"><div class="cap-row"><span id="c26-0" class="chip" data-t="19.020">went</span><span id="c26-1" class="chip em" data-t="19.200">astray.</span></div></div>
+    <div id="cap27" class="clip cap" data-start="19.520" data-duration="1.060" data-track-index="0"><div class="cap-row"><span id="c27-0" class="chip" data-t="19.600">Anybody</span><span id="c27-1" class="chip" data-t="20.240">can</span><span id="c27-2" class="chip" data-t="20.520">go</span></div></div>
+    <div id="cap28" class="clip cap" data-start="20.600" data-duration="1.060" data-track-index="0"><div class="cap-row"><span id="c28-0" class="chip em" data-t="20.680">astray.</span></div></div>
+    <div id="cap29" class="clip cap" data-start="22.820" data-duration="2.100" data-track-index="0"><div class="cap-row"><span id="c29-0" class="chip" data-t="22.900">ويحسبون</span><span id="c29-1" class="chip" data-t="23.400">أنهم</span><span id="c29-2" class="chip" data-t="23.900">يحسنون</span></div></div>
+    <div id="cap30" class="clip cap" data-start="24.940" data-duration="1.120" data-track-index="0"><div class="cap-row"><span id="c30-0" class="chip" data-t="25.020">الصناع</span><span id="c30-1" class="chip" data-t="25.380">all</span><span id="c30-2" class="chip" data-t="25.820">while</span></div></div>
+    <div id="cap31" class="clip cap" data-start="26.080" data-duration="1.380" data-track-index="0"><div class="cap-row"><span id="c31-0" class="chip" data-t="26.160">they</span><span id="c31-1" class="chip" data-t="26.540">believe</span><span id="c31-2" class="chip" data-t="27.080">that</span></div></div>
+    <div id="cap32" class="clip cap" data-start="27.480" data-duration="0.400" data-track-index="0"><div class="cap-row"><span id="c32-0" class="chip" data-t="27.560">they&#x27;re</span><span id="c32-1" class="chip" data-t="27.820">doing</span></div></div>
+    <div id="cap33" class="clip cap" data-start="27.900" data-duration="1.620" data-track-index="0"><div class="cap-row"><span id="c33-0" class="chip em" data-t="27.980">excellent</span><span id="c33-1" class="chip" data-t="28.440">work.</span></div></div>
+    <div id="cap34" class="clip cap" data-start="35.170" data-duration="0.540" data-track-index="0"><div class="cap-row"><span id="c34-0" class="chip" data-t="35.250">This</span><span id="c34-1" class="chip" data-t="35.470">is</span><span id="c34-2" class="chip" data-t="35.650">how</span></div></div>
+    <div id="cap35" class="clip cap" data-start="35.730" data-duration="0.700" data-track-index="0"><div class="cap-row"><span id="c35-0" class="chip" data-t="35.810">the</span><span id="c35-1" class="chip" data-t="35.950">Shayṭān</span><span id="c35-2" class="chip" data-t="36.370">will</span></div></div>
+    <div id="cap36" class="clip cap" data-start="36.450" data-duration="0.760" data-track-index="0"><div class="cap-row"><span id="c36-0" class="chip em" data-t="36.530">deceive</span><span id="c36-1" class="chip" data-t="36.790">someone.</span></div></div>
+    <div id="cap37" class="clip cap" data-start="37.230" data-duration="0.320" data-track-index="0"><div class="cap-row"><span id="c37-0" class="chip" data-t="37.310">He</span><span id="c37-1" class="chip" data-t="37.350">will</span><span id="c37-2" class="chip" data-t="37.490">lead</span></div></div>
+    <div id="cap38" class="clip cap" data-start="37.570" data-duration="1.260" data-track-index="0"><div class="cap-row"><span id="c38-0" class="chip" data-t="37.650">them</span><span id="c38-1" class="chip em" data-t="37.790">astray</span><span id="c38-2" class="chip" data-t="38.170">and</span></div></div>
+    <div id="cap39" class="clip cap" data-start="38.850" data-duration="0.960" data-track-index="0"><div class="cap-row"><span id="c39-0" class="chip" data-t="38.930">he</span><span id="c39-1" class="chip" data-t="39.090">will</span><span id="c39-2" class="chip em" data-t="39.250">beautify</span></div></div>
+    <div id="cap40" class="clip cap" data-start="39.830" data-duration="1.580" data-track-index="0"><div class="cap-row"><span id="c40-0" class="chip" data-t="39.910">falsehood.</span></div></div>
+    <div id="cap41" class="clip cap" data-start="41.430" data-duration="0.840" data-track-index="0"><div class="cap-row"><span id="c41-0" class="chip" data-t="41.510">He</span><span id="c41-1" class="chip" data-t="41.550">will</span><span id="c41-2" class="chip em" data-t="41.710">beautify</span></div></div>
+    <div id="cap42" class="clip cap" data-start="42.290" data-duration="1.600" data-track-index="0"><div class="cap-row"><span id="c42-0" class="chip" data-t="42.370">what&#x27;s</span><span id="c42-1" class="chip" data-t="42.970">ugly</span><span id="c42-2" class="chip" data-t="43.230">so</span></div></div>
+    <div id="cap43" class="clip cap" data-start="43.910" data-duration="0.600" data-track-index="0"><div class="cap-row"><span id="c43-0" class="chip" data-t="43.990">much</span><span id="c43-1" class="chip" data-t="44.210">so</span><span id="c43-2" class="chip" data-t="44.410">that</span></div></div>
+    <div id="cap44" class="clip cap" data-start="44.530" data-duration="0.620" data-track-index="0"><div class="cap-row"><span id="c44-0" class="chip" data-t="44.610">the</span><span id="c44-1" class="chip" data-t="44.750">person</span><span id="c44-2" class="chip" data-t="45.030">will</span></div></div>
+    <div id="cap45" class="clip cap" data-start="45.170" data-duration="0.920" data-track-index="0"><div class="cap-row"><span id="c45-0" class="chip" data-t="45.250">think</span><span id="c45-1" class="chip" data-t="45.570">that</span><span id="c45-2" class="chip" data-t="46.010">he&#x27;s</span></div></div>
+    <div id="cap46" class="clip cap" data-start="46.110" data-duration="0.700" data-track-index="0"><div class="cap-row"><span id="c46-0" class="chip" data-t="46.190">actually</span><span id="c46-1" class="chip" data-t="46.590">rightly</span></div></div>
+    <div id="cap47" class="clip cap" data-start="46.830" data-duration="0.740" data-track-index="0"><div class="cap-row"><span id="c47-0" class="chip em" data-t="46.910">guided.</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll(".cap").forEach((cap) => {
+      const start = parseFloat(cap.dataset.start);
+      const end = start + parseFloat(cap.dataset.duration);
+      cap.querySelectorAll(".chip").forEach((c) => {
+        const at = Math.max(start, parseFloat(c.dataset.t));
+        const em = c.classList.contains("em");
+        tl.fromTo(c, { opacity: 0, rotationX: -95, transformPerspective: 700, y: 24, scale: 0.9 },
+          { opacity: 1, rotationX: 0, y: 0, scale: em ? 1.1 : 1, duration: 0.3, ease: "back.out(2)" }, at);
+        if (em) tl.to(c, { scale: 1, duration: 0.3, ease: "power2.out" }, at + 0.3);
+      });
+      tl.to(cap.querySelector(".cap-row"), { opacity: 0, y: 12, duration: 0.12, ease: "power2.in" }, end - 0.12);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
