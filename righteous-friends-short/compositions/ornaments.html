@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #orn-frame { position: absolute; left: 56px; top: 296px; width: 966px; height: 968px; overflow: visible; }
+    #orn-frame rect { fill: none; stroke: #d9b45a; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    #orn-frame .outer { stroke-width: 4; }
+    #orn-frame .inner { stroke-width: 1.5; stroke: rgba(217, 180, 90, 0.75); }
+    .orn-corner { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+    .orn-corner svg { width: 100%; height: 100%; overflow: visible; }
+    .orn-corner rect, .orn-corner circle { fill: #0a0a0a; stroke: #e4c06a; stroke-width: 6; }
+    #orn-sheen { position: absolute; left: 0; top: 1300px; width: 1080px; height: 230px; overflow: hidden; mix-blend-mode: screen; }
+    #orn-sheen-bar {
+      position: absolute; top: -40px; left: 0; width: 160px; height: 320px;
+      background: linear-gradient(90deg, rgba(255, 215, 120, 0), rgba(255, 223, 140, 0.42), rgba(255, 215, 120, 0));
+    }
+    #orn-progress { position: absolute; left: 66px; top: 1272px; width: 946px; height: 6px; border-radius: 3px; background: rgba(217, 180, 90, 0.18); }
+    #orn-progress-fill { position: absolute; left: 0; top: 0; height: 100%; width: 100%; border-radius: 3px; background: linear-gradient(90deg, #b8862f, #f3d27a); transform-origin: 0 50%; }
+    #orn-progress-star { position: absolute; top: -11px; left: -14px; width: 28px; height: 28px; }
+    #orn-progress-star svg { width: 100%; height: 100%; overflow: visible; }
+    #orn-progress-star rect, #orn-progress-star circle { fill: #f3d27a; stroke: #fff1c4; stroke-width: 4; }
+  </style>
+  <div id="root" data-composition-id="ornaments" data-width="1080" data-height="1920">
+    <svg id="orn-frame" viewBox="0 0 966 968" aria-hidden="true">
+      <rect class="outer" x="2" y="2" width="962" height="964" rx="10" pathLength="100" />
+      <rect class="inner" x="9" y="9" width="948" height="950" rx="4" pathLength="100" />
+    </svg>
+    <span id="orn-c1" class="orn-corner" style="left:66px;top:306px"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-32" y="-32" width="64" height="64" /><rect x="-32" y="-32" width="64" height="64" transform="rotate(45)" /><circle r="11" /></svg></span>
+    <span id="orn-c2" class="orn-corner" style="left:1012px;top:306px"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-32" y="-32" width="64" height="64" /><rect x="-32" y="-32" width="64" height="64" transform="rotate(45)" /><circle r="11" /></svg></span>
+    <span id="orn-c3" class="orn-corner" style="left:66px;top:1254px"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-32" y="-32" width="64" height="64" /><rect x="-32" y="-32" width="64" height="64" transform="rotate(45)" /><circle r="11" /></svg></span>
+    <span id="orn-c4" class="orn-corner" style="left:1012px;top:1254px"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-32" y="-32" width="64" height="64" /><rect x="-32" y="-32" width="64" height="64" transform="rotate(45)" /><circle r="11" /></svg></span>
+    <div id="orn-sheen"><div id="orn-sheen-bar"></div></div>
+    <div id="orn-progress"><div id="orn-progress-fill"></div><span id="orn-progress-star"><svg viewBox="-50 -50 100 100" aria-hidden="true"><rect x="-32" y="-32" width="64" height="64" /><rect x="-32" y="-32" width="64" height="64" transform="rotate(45)" /><circle r="11" /></svg></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 83.7;
+    tl.to("#orn-frame rect", { strokeDashoffset: 0, autoRound: false, duration: 1.1, ease: "power2.inOut", stagger: 0.15 }, 0.05);
+    tl.fromTo(".orn-corner", { scale: 0, rotation: -180 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(2)", stagger: 0.08 }, 0.25);
+    // a single turn of the corner stars on each verse, marking the recitation
+    [10.15, 41.15, 48.28, 76.7].forEach((at) => {
+      tl.fromTo(".orn-corner", { rotation: 0, scale: 1 }, { rotation: 90, scale: 1.25, duration: 0.5, ease: "power3.out", stagger: 0.05, immediateRender: false }, at);
+      tl.to(".orn-corner", { scale: 1, duration: 0.4, ease: "power2.out" }, at + 0.55);
+    });
+    // gold sheen across the burned-in title
+    [1.2, 16.8, 34.8, 57.4, 69.8].forEach((at, i) => {
+      tl.fromTo("#orn-sheen-bar", { x: -220, skewX: -20 }, { x: 1180, skewX: -20, duration: 1.3, ease: "power2.inOut", immediateRender: i === 0 }, at);
+    });
+    tl.fromTo("#orn-progress-fill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0);
+    tl.fromTo("#orn-progress-star", { x: 0, rotation: 0 }, { x: 946, rotation: 720, duration: D, ease: "none" }, 0);
+    window.__timelines["ornaments"] = tl;
+  </script>
+</template>
