@@ -1,26 +1,45 @@
-# Choosing Righteous Friends — Islamic word-by-word edit
+# Choosing Righteous Friends — paper-collage edit
 
 A HyperFrames edit of the "Choosing Righteous Friends Before The Day Of Judgment" Short
-(Abu Mussab Al Aqari). On top of the original video:
+(Abu Mussab Al Aqari), in the paper-collage style of the sample the person supplied:
 
-- word-by-word captions in emerald and gold; key words pop with a Rub el Hizb star glint
-- Qur'an cards for Az-Zukhruf 43:67 and Al-Furqān 25:27–29: each Arabic word lights up as it is recited, with the meaning below
-- punch-in camera moves inside the footage box (they also crop out the screen recorder's "Stop recording" tooltip)
-- a gold frame drawn around the footage, corner stars that turn on each verse, a gold sheen across the title and a progress bar
+- an aged map-paper ground with a torn navy strip carrying the social handles
+- the speaker in a taped, torn-edge photo at bottom-left, with the KSA logo and a name tag
+- animated paper scenes that follow the talk: pinned cards on red string, red stamps
+  (ENEMY, REGRET, WOE TO ME!), marker circles and arrows, a heart, a handprint, a path on the map
+- Qur'an cards (Az-Zukhruf 43:67, Al-Furqān 25:27–29) with a yellow highlighter sweeping under
+  each Arabic word as it is recited
+- big word-by-word paper-chip captions, key words in yellow
+- paper swish, stamp and marker sounds generated in `assets/sfx.wav`
 
 ## Rebuild
 
-The two video files are not committed. Recreate them from the original upload (`SOURCE.mp4`):
+Not committed (recreate from the original upload, `SOURCE.mp4`):
 
 ```bash
-ffmpeg -i SOURCE.mp4 -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k assets/source.mp4
+ffmpeg -i SOURCE.mp4 -vn -c:a aac -b:a 192k assets/voice.m4a
 ffmpeg -i SOURCE.mp4 -vf "crop=630:632:44:204,scale=946:948:flags=lanczos" -an -c:v libx264 -crf 17 -pix_fmt yuv420p assets/footage.mp4
+ffmpeg -i assets/footage.mp4 -c:v libx264 -crf 18 -g 30 -pix_fmt yuv420p -an -vf scale=600:600 assets/footage-sm.mp4
 ```
 
-Edit the cue lists in `build_compositions.py` (caption groups, verse words, camera moves), then:
+## Themes
+
+The same edit is built in three looks. Each non-paper theme is its own project next to this one:
+
+| Theme | Command | Project | Motion |
+| --- | --- | --- | --- |
+| Paper Collage | `python3 build_collage.py paper` | `righteous-friends-short/` | paper slaps, drops, stamps |
+| Royal Navy & Gold (logo colours) | `python3 build_collage.py navy` | `../righteous-friends-navy/` | 3D card flips, flip-up caption chips |
+| Emerald Mihrab | `python3 build_collage.py emerald` | `../righteous-friends-emerald/` | soft rise with blur, glowing captions, arch frames |
+
+Then edit the cues in `build_collage.py` (scenes, verse words, caption groups, camera) and run:
 
 ```bash
-python3 build_compositions.py
+python3 make_assets.py     # paper texture + logo, only once
+python3 build_collage.py
 npx hyperframes check --safe-zone shorts
-npx hyperframes render -o renders/righteous-friends-islamic.mp4
+npx hyperframes render -o renders/righteous-friends-collage.mp4
 ```
+
+`build_v1_overlay.py` is the first version (gold overlays on the original template). It
+writes into the same `compositions/` folder, so run it only to go back to that version.

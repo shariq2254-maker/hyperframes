@@ -1,0 +1,1286 @@
+[
+ {
+  "id": "w0",
+  "text": "There's",
+  "start": 0.11,
+  "end": 0.77
+ },
+ {
+  "id": "w1",
+  "text": "a",
+  "start": 0.77,
+  "end": 0.77
+ },
+ {
+  "id": "w2",
+  "text": "conversation",
+  "start": 0.77,
+  "end": 0.77
+ },
+ {
+  "id": "w3",
+  "text": "between",
+  "start": 0.77,
+  "end": 1.13
+ },
+ {
+  "id": "w4",
+  "text": "those",
+  "start": 1.13,
+  "end": 1.47
+ },
+ {
+  "id": "w5",
+  "text": "two",
+  "start": 1.47,
+  "end": 1.89
+ },
+ {
+  "id": "w6",
+  "text": "friends.",
+  "start": 1.89,
+  "end": 2.23
+ },
+ {
+  "id": "w7",
+  "text": "There's",
+  "start": 4.77,
+  "end": 5.33
+ },
+ {
+  "id": "w8",
+  "text": "at",
+  "start": 5.33,
+  "end": 5.43
+ },
+ {
+  "id": "w9",
+  "text": "least",
+  "start": 5.43,
+  "end": 5.59
+ },
+ {
+  "id": "w10",
+  "text": "three",
+  "start": 5.59,
+  "end": 5.85
+ },
+ {
+  "id": "w11",
+  "text": "ayat",
+  "start": 5.85,
+  "end": 6.19
+ },
+ {
+  "id": "w12",
+  "text": "that",
+  "start": 6.19,
+  "end": 6.45
+ },
+ {
+  "id": "w13",
+  "text": "come",
+  "start": 6.45,
+  "end": 6.65
+ },
+ {
+  "id": "w14",
+  "text": "to",
+  "start": 6.65,
+  "end": 6.77
+ },
+ {
+  "id": "w15",
+  "text": "mind.",
+  "start": 6.77,
+  "end": 6.99
+ },
+ {
+  "id": "w16",
+  "text": "First",
+  "start": 7.69,
+  "end": 7.99
+ },
+ {
+  "id": "w17",
+  "text": "of",
+  "start": 7.99,
+  "end": 8.19
+ },
+ {
+  "id": "w18",
+  "text": "all,",
+  "start": 8.19,
+  "end": 8.39
+ },
+ {
+  "id": "w19",
+  "text": "Surah",
+  "start": 8.89,
+  "end": 9.11
+ },
+ {
+  "id": "w20",
+  "text": "al",
+  "start": 9.11,
+  "end": 9.21
+ },
+ {
+  "id": "w21",
+  "text": "-Zukhruf,",
+  "start": 9.21,
+  "end": 10.19
+ },
+ {
+  "id": "w22",
+  "text": "al",
+  "start": 10.37,
+  "end": 10.39
+ },
+ {
+  "id": "w23",
+  "text": "-akhill\u0101",
+  "start": 10.39,
+  "end": 11.07
+ },
+ {
+  "id": "w24",
+  "text": "'u,",
+  "start": 11.07,
+  "end": 11.31
+ },
+ {
+  "id": "w25",
+  "text": "yawma",
+  "start": 11.71,
+  "end": 12.83
+ },
+ {
+  "id": "w26",
+  "text": "'idin",
+  "start": 12.83,
+  "end": 13.09
+ },
+ {
+  "id": "w27",
+  "text": "ba",
+  "start": 13.09,
+  "end": 13.33
+ },
+ {
+  "id": "w28",
+  "text": "'aduhum",
+  "start": 13.33,
+  "end": 13.67
+ },
+ {
+  "id": "w29",
+  "text": "li",
+  "start": 13.67,
+  "end": 13.79
+ },
+ {
+  "id": "w30",
+  "text": "ba",
+  "start": 13.79,
+  "end": 13.99
+ },
+ {
+  "id": "w31",
+  "text": "'adin",
+  "start": 13.99,
+  "end": 14.67
+ },
+ {
+  "id": "w32",
+  "text": "adu",
+  "start": 14.67,
+  "end": 15.15
+ },
+ {
+  "id": "w33",
+  "text": "'un",
+  "start": 15.15,
+  "end": 15.57
+ },
+ {
+  "id": "w34",
+  "text": "illa,",
+  "start": 15.57,
+  "end": 16.43
+ },
+ {
+  "id": "w35",
+  "text": "al",
+  "start": 16.69,
+  "end": 17.21
+ },
+ {
+  "id": "w36",
+  "text": "-akhill\u0101",
+  "start": 17.21,
+  "end": 18.27
+ },
+ {
+  "id": "w37",
+  "text": "'u,",
+  "start": 18.27,
+  "end": 18.33
+ },
+ {
+  "id": "w38",
+  "text": "you",
+  "start": 18.33,
+  "end": 18.37
+ },
+ {
+  "id": "w39",
+  "text": "know",
+  "start": 18.37,
+  "end": 18.45
+ },
+ {
+  "id": "w40",
+  "text": "what",
+  "start": 18.45,
+  "end": 18.61
+ },
+ {
+  "id": "w41",
+  "text": "al",
+  "start": 18.61,
+  "end": 18.71
+ },
+ {
+  "id": "w42",
+  "text": "-Khalil",
+  "start": 18.71,
+  "end": 19.07
+ },
+ {
+  "id": "w43",
+  "text": "means?",
+  "start": 19.07,
+  "end": 19.35
+ },
+ {
+  "id": "w44",
+  "text": "He's",
+  "start": 19.83,
+  "end": 20.13
+ },
+ {
+  "id": "w45",
+  "text": "not",
+  "start": 20.13,
+  "end": 20.25
+ },
+ {
+  "id": "w46",
+  "text": "just",
+  "start": 20.25,
+  "end": 20.45
+ },
+ {
+  "id": "w47",
+  "text": "your",
+  "start": 20.45,
+  "end": 20.61
+ },
+ {
+  "id": "w48",
+  "text": "friend,",
+  "start": 20.61,
+  "end": 20.89
+ },
+ {
+  "id": "w49",
+  "text": "he's",
+  "start": 21.01,
+  "end": 21.15
+ },
+ {
+  "id": "w50",
+  "text": "your",
+  "start": 21.15,
+  "end": 21.27
+ },
+ {
+  "id": "w51",
+  "text": "closest",
+  "start": 21.27,
+  "end": 21.79
+ },
+ {
+  "id": "w52",
+  "text": "friend.",
+  "start": 21.79,
+  "end": 22.21
+ },
+ {
+  "id": "w53",
+  "text": "The",
+  "start": 23.21,
+  "end": 23.37
+ },
+ {
+  "id": "w54",
+  "text": "one",
+  "start": 23.37,
+  "end": 23.55
+ },
+ {
+  "id": "w55",
+  "text": "whose",
+  "start": 23.55,
+  "end": 23.79
+ },
+ {
+  "id": "w56",
+  "text": "friendship",
+  "start": 23.79,
+  "end": 24.35
+ },
+ {
+  "id": "w57",
+  "text": "has",
+  "start": 24.35,
+  "end": 24.61
+ },
+ {
+  "id": "w58",
+  "text": "penetrated",
+  "start": 24.61,
+  "end": 25.21
+ },
+ {
+  "id": "w59",
+  "text": "your",
+  "start": 25.21,
+  "end": 25.43
+ },
+ {
+  "id": "w60",
+  "text": "heart.",
+  "start": 25.43,
+  "end": 25.71
+ },
+ {
+  "id": "w61",
+  "text": "On",
+  "start": 26.65,
+  "end": 27.11
+ },
+ {
+  "id": "w62",
+  "text": "that",
+  "start": 27.11,
+  "end": 27.41
+ },
+ {
+  "id": "w63",
+  "text": "day,",
+  "start": 27.41,
+  "end": 27.77
+ },
+ {
+  "id": "w64",
+  "text": "ba",
+  "start": 28.13,
+  "end": 28.43
+ },
+ {
+  "id": "w65",
+  "text": "'aduhum",
+  "start": 28.43,
+  "end": 28.87
+ },
+ {
+  "id": "w66",
+  "text": "li",
+  "start": 28.87,
+  "end": 29.01
+ },
+ {
+  "id": "w67",
+  "text": "ba",
+  "start": 29.01,
+  "end": 29.25
+ },
+ {
+  "id": "w68",
+  "text": "'aduin",
+  "start": 29.25,
+  "end": 29.51
+ },
+ {
+  "id": "w69",
+  "text": "adu",
+  "start": 29.51,
+  "end": 29.91
+ },
+ {
+  "id": "w70",
+  "text": "'un,",
+  "start": 29.91,
+  "end": 30.01
+ },
+ {
+  "id": "w71",
+  "text": "your",
+  "start": 30.01,
+  "end": 30.13
+ },
+ {
+  "id": "w72",
+  "text": "closest",
+  "start": 30.13,
+  "end": 30.55
+ },
+ {
+  "id": "w73",
+  "text": "friend",
+  "start": 30.55,
+  "end": 30.89
+ },
+ {
+  "id": "w74",
+  "text": "in",
+  "start": 30.89,
+  "end": 31.01
+ },
+ {
+  "id": "w75",
+  "text": "the",
+  "start": 31.01,
+  "end": 31.11
+ },
+ {
+  "id": "w76",
+  "text": "dunya",
+  "start": 31.11,
+  "end": 31.41
+ },
+ {
+  "id": "w77",
+  "text": "will",
+  "start": 31.41,
+  "end": 31.59
+ },
+ {
+  "id": "w78",
+  "text": "become",
+  "start": 31.59,
+  "end": 31.91
+ },
+ {
+  "id": "w79",
+  "text": "your",
+  "start": 31.91,
+  "end": 32.09
+ },
+ {
+  "id": "w80",
+  "text": "biggest",
+  "start": 32.09,
+  "end": 32.37
+ },
+ {
+  "id": "w81",
+  "text": "enemy",
+  "start": 32.37,
+  "end": 32.83
+ },
+ {
+  "id": "w82",
+  "text": "on",
+  "start": 32.83,
+  "end": 33.07
+ },
+ {
+  "id": "w83",
+  "text": "the",
+  "start": 33.07,
+  "end": 33.21
+ },
+ {
+  "id": "w84",
+  "text": "day",
+  "start": 33.21,
+  "end": 33.37
+ },
+ {
+  "id": "w85",
+  "text": "of",
+  "start": 33.37,
+  "end": 33.47
+ },
+ {
+  "id": "w86",
+  "text": "judgment,",
+  "start": 33.47,
+  "end": 33.81
+ },
+ {
+  "id": "w87",
+  "text": "illa",
+  "start": 33.97,
+  "end": 34.25
+ },
+ {
+  "id": "w88",
+  "text": "al",
+  "start": 34.25,
+  "end": 34.29
+ },
+ {
+  "id": "w89",
+  "text": "-Muttaqeen,",
+  "start": 34.29,
+  "end": 34.75
+ },
+ {
+  "id": "w90",
+  "text": "unless",
+  "start": 34.79,
+  "end": 35.01
+ },
+ {
+  "id": "w91",
+  "text": "you",
+  "start": 35.01,
+  "end": 35.19
+ },
+ {
+  "id": "w92",
+  "text": "were",
+  "start": 35.19,
+  "end": 35.27
+ },
+ {
+  "id": "w93",
+  "text": "both",
+  "start": 35.27,
+  "end": 35.45
+ },
+ {
+  "id": "w94",
+  "text": "righteous.",
+  "start": 35.45,
+  "end": 35.69
+ },
+ {
+  "id": "w95",
+  "text": "Unless",
+  "start": 36.89,
+  "end": 37.37
+ },
+ {
+  "id": "w96",
+  "text": "you",
+  "start": 37.37,
+  "end": 37.57
+ },
+ {
+  "id": "w97",
+  "text": "were",
+  "start": 37.57,
+  "end": 37.63
+ },
+ {
+  "id": "w98",
+  "text": "both",
+  "start": 37.63,
+  "end": 37.83
+ },
+ {
+  "id": "w99",
+  "text": "righteous,",
+  "start": 37.83,
+  "end": 38.03
+ },
+ {
+  "id": "w100",
+  "text": "that's",
+  "start": 38.11,
+  "end": 38.35
+ },
+ {
+  "id": "w101",
+  "text": "one.",
+  "start": 38.35,
+  "end": 38.51
+ },
+ {
+  "id": "w102",
+  "text": "Where's",
+  "start": 38.91,
+  "end": 39.17
+ },
+ {
+  "id": "w103",
+  "text": "the",
+  "start": 39.17,
+  "end": 39.27
+ },
+ {
+  "id": "w104",
+  "text": "other",
+  "start": 39.27,
+  "end": 39.43
+ },
+ {
+  "id": "w105",
+  "text": "one?",
+  "start": 39.43,
+  "end": 39.65
+ },
+ {
+  "id": "w106",
+  "text": "Yawma",
+  "start": 41.37,
+  "end": 41.71
+ },
+ {
+  "id": "w107",
+  "text": "y",
+  "start": 41.71,
+  "end": 41.83
+ },
+ {
+  "id": "w108",
+  "text": "'addu",
+  "start": 41.83,
+  "end": 42.13
+ },
+ {
+  "id": "w109",
+  "text": "al",
+  "start": 42.13,
+  "end": 42.23
+ },
+ {
+  "id": "w110",
+  "text": "-Zalimu?",
+  "start": 42.23,
+  "end": 42.97
+ },
+ {
+  "id": "w111",
+  "text": "Al",
+  "start": 42.97,
+  "end": 43.21
+ },
+ {
+  "id": "w112",
+  "text": "-Aideh.",
+  "start": 43.21,
+  "end": 43.75
+ },
+ {
+  "id": "w113",
+  "text": "Al",
+  "start": 43.89,
+  "end": 44.11
+ },
+ {
+  "id": "w114",
+  "text": "-Aideh,",
+  "start": 44.11,
+  "end": 44.67
+ },
+ {
+  "id": "w115",
+  "text": "y",
+  "start": 44.75,
+  "end": 44.77
+ },
+ {
+  "id": "w116",
+  "text": "'akulu",
+  "start": 44.77,
+  "end": 45.09
+ },
+ {
+  "id": "w117",
+  "text": "y",
+  "start": 45.09,
+  "end": 45.21
+ },
+ {
+  "id": "w118",
+  "text": "'alaitar",
+  "start": 45.21,
+  "end": 45.61
+ },
+ {
+  "id": "w119",
+  "text": "y",
+  "start": 45.61,
+  "end": 45.69
+ },
+ {
+  "id": "w120",
+  "text": "'attakhaftu",
+  "start": 45.69,
+  "end": 46.17
+ },
+ {
+  "id": "w121",
+  "text": "ma",
+  "start": 46.17,
+  "end": 46.31
+ },
+ {
+  "id": "w122",
+  "text": "al",
+  "start": 46.31,
+  "end": 46.43
+ },
+ {
+  "id": "w123",
+  "text": "-Rasuli?",
+  "start": 46.43,
+  "end": 46.83
+ },
+ {
+  "id": "w124",
+  "text": "Sabi",
+  "start": 47.59,
+  "end": 48.07
+ },
+ {
+  "id": "w125",
+  "text": "'la,",
+  "start": 48.07,
+  "end": 48.21
+ },
+ {
+  "id": "w126",
+  "text": "yawailat\u0101?",
+  "start": 48.39,
+  "end": 49.43
+ },
+ {
+  "id": "w127",
+  "text": "Y",
+  "start": 49.81,
+  "end": 50.09
+ },
+ {
+  "id": "w128",
+  "text": "'aitar",
+  "start": 50.09,
+  "end": 50.37
+ },
+ {
+  "id": "w129",
+  "text": "y",
+  "start": 50.37,
+  "end": 50.53
+ },
+ {
+  "id": "w130",
+  "text": "'allam",
+  "start": 50.53,
+  "end": 50.75
+ },
+ {
+  "id": "w131",
+  "text": "attakhaftu.",
+  "start": 50.75,
+  "end": 51.53
+ },
+ {
+  "id": "w132",
+  "text": "Ful\u0101nan,",
+  "start": 54.17,
+  "end": 54.65
+ },
+ {
+  "id": "w133",
+  "text": "Khalil\u0101,",
+  "start": 54.65,
+  "end": 55.13
+ },
+ {
+  "id": "w134",
+  "text": "again",
+  "start": 55.31,
+  "end": 56.21
+ },
+ {
+  "id": "w135",
+  "text": "Khalil\u0101.",
+  "start": 56.21,
+  "end": 56.91
+ },
+ {
+  "id": "w136",
+  "text": "On",
+  "start": 57.25,
+  "end": 57.51
+ },
+ {
+  "id": "w137",
+  "text": "the",
+  "start": 57.51,
+  "end": 57.67
+ },
+ {
+  "id": "w138",
+  "text": "day",
+  "start": 57.67,
+  "end": 57.99
+ },
+ {
+  "id": "w139",
+  "text": "where",
+  "start": 57.99,
+  "end": 58.31
+ },
+ {
+  "id": "w140",
+  "text": "the",
+  "start": 58.31,
+  "end": 58.49
+ },
+ {
+  "id": "w141",
+  "text": "oppressor",
+  "start": 58.49,
+  "end": 58.99
+ },
+ {
+  "id": "w142",
+  "text": "will",
+  "start": 58.99,
+  "end": 59.13
+ },
+ {
+  "id": "w143",
+  "text": "bite",
+  "start": 59.13,
+  "end": 59.35
+ },
+ {
+  "id": "w144",
+  "text": "on",
+  "start": 59.35,
+  "end": 59.59
+ },
+ {
+  "id": "w145",
+  "text": "his",
+  "start": 59.59,
+  "end": 59.73
+ },
+ {
+  "id": "w146",
+  "text": "hand,",
+  "start": 59.73,
+  "end": 59.97
+ },
+ {
+  "id": "w147",
+  "text": "and",
+  "start": 59.99,
+  "end": 60.15
+ },
+ {
+  "id": "w148",
+  "text": "this",
+  "start": 60.15,
+  "end": 60.31
+ },
+ {
+  "id": "w149",
+  "text": "is",
+  "start": 60.31,
+  "end": 60.45
+ },
+ {
+  "id": "w150",
+  "text": "a",
+  "start": 60.45,
+  "end": 60.59
+ },
+ {
+  "id": "w151",
+  "text": "sign",
+  "start": 60.59,
+  "end": 60.79
+ },
+ {
+  "id": "w152",
+  "text": "of",
+  "start": 60.79,
+  "end": 60.89
+ },
+ {
+  "id": "w153",
+  "text": "regret.",
+  "start": 60.89,
+  "end": 61.13
+ },
+ {
+  "id": "w154",
+  "text": "He",
+  "start": 61.85,
+  "end": 62.09
+ },
+ {
+  "id": "w155",
+  "text": "will",
+  "start": 62.09,
+  "end": 62.27
+ },
+ {
+  "id": "w156",
+  "text": "say,",
+  "start": 62.27,
+  "end": 62.43
+ },
+ {
+  "id": "w157",
+  "text": "I",
+  "start": 62.49,
+  "end": 62.65
+ },
+ {
+  "id": "w158",
+  "text": "wish",
+  "start": 62.65,
+  "end": 62.97
+ },
+ {
+  "id": "w159",
+  "text": "I",
+  "start": 62.97,
+  "end": 63.17
+ },
+ {
+  "id": "w160",
+  "text": "had",
+  "start": 63.17,
+  "end": 63.29
+ },
+ {
+  "id": "w161",
+  "text": "taken",
+  "start": 63.29,
+  "end": 63.59
+ },
+ {
+  "id": "w162",
+  "text": "with",
+  "start": 63.59,
+  "end": 63.79
+ },
+ {
+  "id": "w163",
+  "text": "the",
+  "start": 63.79,
+  "end": 63.93
+ },
+ {
+  "id": "w164",
+  "text": "messenger",
+  "start": 63.93,
+  "end": 64.31
+ },
+ {
+  "id": "w165",
+  "text": "a",
+  "start": 64.31,
+  "end": 64.59
+ },
+ {
+  "id": "w166",
+  "text": "path,",
+  "start": 64.59,
+  "end": 64.85
+ },
+ {
+  "id": "w167",
+  "text": "a",
+  "start": 65.01,
+  "end": 65.09
+ },
+ {
+  "id": "w168",
+  "text": "sab\u012bb,",
+  "start": 65.09,
+  "end": 65.55
+ },
+ {
+  "id": "w169",
+  "text": "yawailat\u0101,",
+  "start": 66.31,
+  "end": 67.37
+ },
+ {
+  "id": "w170",
+  "text": "woe",
+  "start": 67.51,
+  "end": 68.05
+ },
+ {
+  "id": "w171",
+  "text": "to",
+  "start": 68.05,
+  "end": 68.19
+ },
+ {
+  "id": "w172",
+  "text": "me.",
+  "start": 68.19,
+  "end": 68.51
+ },
+ {
+  "id": "w173",
+  "text": "Laytani,",
+  "start": 69.75,
+  "end": 70.15
+ },
+ {
+  "id": "w174",
+  "text": "I",
+  "start": 70.43,
+  "end": 70.57
+ },
+ {
+  "id": "w175",
+  "text": "wish,",
+  "start": 70.57,
+  "end": 70.97
+ },
+ {
+  "id": "w176",
+  "text": "lam",
+  "start": 71.19,
+  "end": 71.31
+ },
+ {
+  "id": "w177",
+  "text": "attakhid,",
+  "start": 71.31,
+  "end": 72.05
+ },
+ {
+  "id": "w178",
+  "text": "I",
+  "start": 72.11,
+  "end": 72.25
+ },
+ {
+  "id": "w179",
+  "text": "did",
+  "start": 72.25,
+  "end": 72.41
+ },
+ {
+  "id": "w180",
+  "text": "not",
+  "start": 72.41,
+  "end": 72.59
+ },
+ {
+  "id": "w181",
+  "text": "take",
+  "start": 72.59,
+  "end": 72.93
+ },
+ {
+  "id": "w182",
+  "text": "this.",
+  "start": 72.93,
+  "end": 73.43
+ },
+ {
+  "id": "w183",
+  "text": "Ful\u0101nan,",
+  "start": 73.93,
+  "end": 74.33
+ },
+ {
+  "id": "w184",
+  "text": "this",
+  "start": 74.47,
+  "end": 74.55
+ },
+ {
+  "id": "w185",
+  "text": "such",
+  "start": 74.55,
+  "end": 74.77
+ },
+ {
+  "id": "w186",
+  "text": "person,",
+  "start": 74.77,
+  "end": 75.15
+ },
+ {
+  "id": "w187",
+  "text": "Khalil\u0101,",
+  "start": 75.53,
+  "end": 75.91
+ },
+ {
+  "id": "w188",
+  "text": "as",
+  "start": 75.93,
+  "end": 75.99
+ },
+ {
+  "id": "w189",
+  "text": "a",
+  "start": 75.99,
+  "end": 76.09
+ },
+ {
+  "id": "w190",
+  "text": "friend.",
+  "start": 76.09,
+  "end": 76.27
+ },
+ {
+  "id": "w191",
+  "text": "L",
+  "start": 76.87,
+  "end": 76.91
+ },
+ {
+  "id": "w192",
+  "text": "'qad,",
+  "start": 76.91,
+  "end": 77.21
+ },
+ {
+  "id": "w193",
+  "text": "a",
+  "start": 77.31,
+  "end": 77.39
+ },
+ {
+  "id": "w194",
+  "text": "dallani,",
+  "start": 77.39,
+  "end": 78.13
+ },
+ {
+  "id": "w195",
+  "text": "anit",
+  "start": 78.39,
+  "end": 78.61
+ },
+ {
+  "id": "w196",
+  "text": "zikri",
+  "start": 78.61,
+  "end": 79.01
+ },
+ {
+  "id": "w197",
+  "text": "ba'da",
+  "start": 79.01,
+  "end": 79.41
+ },
+ {
+  "id": "w198",
+  "text": "itj\u0101ni.",
+  "start": 79.41,
+  "end": 79.91
+ },
+ {
+  "id": "w199",
+  "text": "He",
+  "start": 80.01,
+  "end": 80.13
+ },
+ {
+  "id": "w200",
+  "text": "misled",
+  "start": 80.13,
+  "end": 80.63
+ },
+ {
+  "id": "w201",
+  "text": "me",
+  "start": 80.63,
+  "end": 80.85
+ },
+ {
+  "id": "w202",
+  "text": "from",
+  "start": 80.85,
+  "end": 81.05
+ },
+ {
+  "id": "w203",
+  "text": "the",
+  "start": 81.05,
+  "end": 81.21
+ },
+ {
+  "id": "w204",
+  "text": "zikr,",
+  "start": 81.21,
+  "end": 81.53
+ },
+ {
+  "id": "w205",
+  "text": "from",
+  "start": 81.59,
+  "end": 81.69
+ },
+ {
+  "id": "w206",
+  "text": "the",
+  "start": 81.69,
+  "end": 81.85
+ },
+ {
+  "id": "w207",
+  "text": "reminder",
+  "start": 81.85,
+  "end": 82.13
+ },
+ {
+  "id": "w208",
+  "text": "after",
+  "start": 82.13,
+  "end": 82.49
+ },
+ {
+  "id": "w209",
+  "text": "he",
+  "start": 82.49,
+  "end": 82.65
+ },
+ {
+  "id": "w210",
+  "text": "had",
+  "start": 82.65,
+  "end": 82.73
+ },
+ {
+  "id": "w211",
+  "text": "come",
+  "start": 82.73,
+  "end": 82.91
+ },
+ {
+  "id": "w212",
+  "text": "to",
+  "start": 82.91,
+  "end": 83.01
+ },
+ {
+  "id": "w213",
+  "text": "me.",
+  "start": 83.01,
+  "end": 83.13
+ }
+]
