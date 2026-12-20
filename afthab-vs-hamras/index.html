@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family:'BalooChettan'; font-weight:800; src:url(assets/fonts/baloo-chettan-2-malayalam-800-normal.woff2) format('woff2'); unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC; }
+      @font-face { font-family:'BalooChettan'; font-weight:800; src:url(assets/fonts/baloo-chettan-2-latin-800-normal.woff2) format('woff2'); }
+      @font-face { font-family:'BalooTamma'; font-weight:800; src:url(assets/fonts/baloo-tamma-2-kannada-800-normal.woff2) format('woff2'); unicode-range:U+0C80-0CFF,U+200C-200D,U+25CC; }
+      @font-face { font-family:'BalooTamma'; font-weight:800; src:url(assets/fonts/baloo-tamma-2-latin-800-normal.woff2) format('woff2'); }
+      @font-face { font-family:'Amiri'; font-weight:700; src:url(assets/fonts/amiri-arabic-700-normal.woff2) format('woff2'); unicode-range:U+0600-06FF,U+FD3E-FD3F,U+FE70-FEFF; }
+      @font-face { font-family:'Oswald'; font-weight:500; src:url(assets/fonts/oswald-latin-500-normal.woff2) format('woff2'); }
+      @font-face { font-family:'Oswald'; font-weight:700; src:url(assets/fonts/oswald-latin-700-normal.woff2) format('woff2'); }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#e2d6be; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#e2d6be; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="238.92" data-width="1080" data-height="1920">
+      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html" data-start="0" data-duration="238.92" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="cover" data-composition-id="cover" data-composition-src="compositions/cover.html" data-start="0.0" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="hamras" data-composition-id="hamras" data-composition-src="compositions/hamras.html" data-start="5.5" data-duration="110.82" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="afthab" data-composition-id="afthab" data-composition-src="compositions/afthab.html" data-start="116.32" data-duration="50.64" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="verdict" data-composition-id="verdict" data-composition-src="compositions/verdict.html" data-start="166.96" data-duration="7.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="quest" data-composition-id="quest" data-composition-src="compositions/quest.html" data-start="173.96" data-duration="58.96" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="ending" data-composition-id="ending" data-composition-src="compositions/ending.html" data-start="232.92" data-duration="6.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

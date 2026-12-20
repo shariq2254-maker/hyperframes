@@ -1,0 +1,17 @@
+{
+  "note": "Afthab Sir speaks a Malayalam-like Mangalore dialect. These are SUMMARY captions from a machine transcript, not word-for-word quotes. Times are seconds in the original 2-min clip.",
+  "range": [0.0, 55.7],
+  "lines": [
+    [0.3, "'ಜಿನ್ನ್ ಮೇಲೆ ವಿಶ್ವಾಸವಿಲ್ಲದವರು' ಎಂದು ಹೇಳುತ್ತಾರೆ", "He speaks of people 'who don't believe in jinn'", "'ജിന്നിൽ വിശ്വാസമില്ലാത്തവർ' എന്ന് പറയുന്നു"],
+    [10.7, "ಎರಡೂ ಕಡೆ ಪರಸ್ಪರ ವಾದ, ಇದೆಲ್ಲ ನಷ್ಟ", "Both sides arguing with each other, it's all a loss", "ഇരുകൂട്ടരും പരസ്പരം തർക്കം, എല്ലാം നഷ്ടം"],
+    [15.9, "ಈ ವಿಷಯದಲ್ಲಿ ಜಾಗರೂಕರಾಗಿರಬೇಕು", "We should be careful in this matter", "ഈ വിഷയത്തിൽ ജാഗ്രത വേണം"],
+    [19.3, "ಇದರಲ್ಲಿ ಯಾಕೆ ತೊಡಗಬೇಕು?", "Why get involved in this?", "ഇതിൽ എന്തിന് ഇടപെടണം?"],
+    [24.3, "ಇಮಾಮ್ ಮಾಲಿಕ್ ಅವರ ಉತ್ತರವನ್ನು ಉಲ್ಲೇಖಿಸುತ್ತಾರೆ", "He quotes Imam Malik's answer", "ഇമാം മാലികിന്റെ മറുപടി ഉദ്ധരിക്കുന്നു"],
+    [38.3, "ಈ ಪ್ರಶ್ನೆಯೇ ವಿವಾದವಾಯಿತು ಎನ್ನುತ್ತಾರೆ", "Says the question itself became a controversy", "ആ ചോദ്യം തന്നെ വിവാദമായി എന്ന് പറയുന്നു"],
+    [47.2, "ಇಮಾಮ್ ಅಹ್ಮದ್ ಇಬ್ನ್ ಹಂಬಲ್, ಇಬ್ನ್ ಹಜರ್ ಉಲ್ಲೇಖ", "Quotes Imam Ahmad ibn Hanbal and Ibn Hajar", "ഇമാം അഹ്മദ് ഇബ്നു ഹമ്പൽ, ഇബ്നു ഹജർ ഉദ്ധരണി"]
+  ],
+  "cards": [
+    [24.3, 47.0, "ഇമാം മാലിക്", "IMAM MALIK", "ಇಮಾಮ್ ಮಾಲಿಕ್"],
+    [47.2, 51.8, "ഇമാം അഹ്മദ് · ഇബ്നു ഹജർ", "IMAM AHMAD · IBN HAJAR", "ಇಮಾಮ್ ಅಹ್ಮದ್ · ಇಬ್ನ್ ಹಜರ್"]
+  ]
+}
