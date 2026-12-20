@@ -15,6 +15,17 @@ qs = json.load(open(os.path.join(HERE, "questions.json"), encoding="utf-8"))
 aft = json.load(open(os.path.join(HERE, "afthab_lines.json"), encoding="utf-8"))
 
 E = html.escape
+import wave as _wave
+
+
+def vlen(k):
+    w = _wave.open(os.path.join(ROOT, "assets", "voice", f"{k}.wav"))
+    return w.getnframes() / w.getframerate()
+
+
+def vtag(pid, k, at):
+    return f'    <audio id="{pid}" class="clip" data-start="{r2(at)}" data-duration="{r2(vlen(k))}" data-track-index="7" data-volume="1" src="assets/voice/{k}.wav"></audio>'
+
 
 
 def r2(x):
@@ -127,18 +138,18 @@ HAM_DUR = r2(HAM_SRC_LEN / RATE)
 
 def hm(t_src):
     for (a, b), o in zip(seg, offs):
-        if a - 0.5 <= t_src <= b + 0.5:
-            return r2((o + max(0.0, t_src - a)) / RATE)
+        if a - 0.15 <= t_src <= b + 0.15:
+            return r2((o + min(b - a, max(0.0, t_src - a))) / RATE)
     raise ValueError(t_src)
 
 
 def seg_end(t_src):
     for (a, b), o in zip(seg, offs):
-        if a - 0.5 <= t_src <= b + 0.5:
+        if a - 0.15 <= t_src <= b + 0.15:
             return r2((o + b - a) / RATE)
 
 
-hl = ham["lines"]
+hl = [l for l in ham["lines"] if any(a <= l[0] < b - 0.3 for a, b in seg)]
 cap = []
 for i, (t, a, b, c) in enumerate(hl):
     s = hm(t)
@@ -174,53 +185,43 @@ hj.append(card("h-c1", 0, H(12.0) - 0.02, f"""
       <div id="h-c1s" class="abs stamp" data-layout-allow-overlap style="left:330px;top:350px;padding:6px 22px 4px"><div class="ml" style="font-size:36px">ഇതൊന്ന് അവസാനിപ്പിക്കുക!</div><div class="en" style="font-size:28px">END THIS!</div></div>""",
     "left:110px;top:320px;width:860px;height:520px", -1.5, [("h-c1s", H(8.3), "stamp", -7)]))
 # 2 — tawhid people vs each other
-hj.append(card("h-c2", H(39.1), H(59.8) - 0.02, f"""
+hj.append(card("h-c2", H(46.5), H(56.1) - 0.02, f"""
       <div class="abs" style="left:0;top:0;width:900px;text-align:center"><div class="tag yellow ml" style="font-size:48px">തൗഹീദിന്റെ കക്ഷികൾ പരസ്പരം</div><br><div class="tag black en" style="font-size:30px;margin-top:10px">TAWHID PEOPLE, AGAINST EACH OTHER</div></div>
       <div id="h-c2a" class="abs tag red" style="left:40px;top:190px;padding:14px 34px"><div class="ml" style="font-size:66px">'ശിർക്ക്!'</div><div class="en" style="font-size:30px">"SHIRK!"</div></div>
       <div id="h-c2b" class="abs tag red" style="left:480px;top:210px;padding:14px 34px"><div class="ml" style="font-size:66px">'ജിന്ന്!'</div><div class="en" style="font-size:30px">"JINN!"</div></div>
       <div id="h-c2c" class="abs tag white" style="left:150px;top:400px;padding:12px 30px"><div class="ml" style="font-size:40px">'ഞങ്ങൾ പ്രാർത്ഥിക്കാറില്ല'</div><div class="en" style="font-size:28px">"WE DON'T PRAY TO THEM"</div></div>""",
     "left:90px;top:320px;width:900px;height:520px", 0,
     [("h-c2a", H(48.4), "pop", -6), ("h-c2b", H(49.8), "pop", 5), ("h-c2c", H(52.6), "pop", -2)]))
-# 3 — Samastha / istighatha
-hj.append(card("h-c3", H(59.8), H(79.1) - 0.02, f"""
-      <div class="note abs" style="left:0;top:0;width:860px;height:470px"></div>
-      <div class="abs" style="left:110px;top:60px"><div class="tag white ml" style="font-size:54px">സമസ്ത</div></div>
-      <svg class="abs" style="left:370px;top:70px;width:120px;height:70px" viewBox="0 0 120 70"><path d="M6 35 H100 M80 12 L106 35 L80 58" fill="none" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="abs" style="left:510px;top:60px"><div class="tag yellow ml" style="font-size:54px">ഇസ്തിഗാസ</div></div>
-      <div class="abs en" style="left:110px;top:180px;font-size:32px;color:#333;width:680px">SAMASTHA → ISTIGHATHA (CALLING ON SAINTS)</div>
-      <div id="h-c3s" class="abs stamp" data-layout-allow-overlap style="left:150px;top:290px"><div class="ml" style="font-size:44px">ഇവരോടാണ് പറയേണ്ടത്</div><div class="en" style="font-size:30px">THESE ARE THE ONES TO TELL</div></div>""",
-    "left:110px;top:320px;width:860px;height:520px", 1.5, [("h-c3s", H(68.9), "stamp", -5)]))
 # 4 — market places
-hj.append(card("h-c4", H(79.1), H(91.4) - 0.02, f"""
+hj.append(card("h-c4", H(76.6), H(90.7) - 0.02, f"""
       <div class="abs red" style="left:0;top:0;width:800px;height:340px;box-shadow:0 14px 26px rgba(40,10,10,.35);text-align:center;padding-top:40px">
         <div class="ml" style="font-size:92px;line-height:1.1">അങ്ങാടികളിൽ!?</div>
         <div class="en" style="font-size:44px;margin-top:10px">IN THE MARKET PLACES!?</div></div>
       <div id="h-c4a" class="abs tag yellow" style="left:150px;top:370px;padding:10px 30px;text-align:center"><div class="ml" style="font-size:44px">സാമാന്യബോധം വേണ്ടേ?</div><div class="en" style="font-size:28px">HAVE SOME COMMON SENSE!</div></div>""",
     "left:140px;top:330px;width:800px;height:520px", -2, [("h-c4a", H(80.4), "pop", 2)]))
 # 5 — scholars' council
-hj.append(card("h-c5", H(178.0), H(202.3) - 0.02, f"""
+hj.append(card("h-c5", H(178.0), H(191.2) - 0.02, f"""
       <div class="note abs" style="left:0;top:0;width:860px;height:470px"></div>
       <div class="abs" style="left:110px;top:60px"><div class="tag white ml" style="font-size:52px">പണ്ഡിതസഭ</div></div>
       <svg class="abs" style="left:480px;top:70px;width:110px;height:70px" viewBox="0 0 120 70"><path d="M6 35 H100 M80 12 L106 35 L80 58" fill="none" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="abs" style="left:610px;top:60px"><div class="tag yellow ml" style="font-size:52px">തീർപ്പ്</div></div>
-      <div class="abs en" style="left:110px;top:180px;font-size:32px;color:#333">COUNCIL OF SCHOLARS → VERDICT</div>
-      <div id="h-c5s" class="abs stamp" data-layout-allow-overlap style="left:330px;top:280px"><div class="ml" style="font-size:46px">താൽപര്യമില്ല ✗</div><div class="en" style="font-size:30px">NO INTEREST</div></div>""",
-    "left:110px;top:320px;width:860px;height:520px", -1, [("h-c5s", H(191.3), "stamp", -6)]))
+      <div class="abs en" style="left:110px;top:180px;font-size:32px;color:#333">COUNCIL OF SCHOLARS → VERDICT</div>""",
+    "left:110px;top:320px;width:860px;height:520px", -1, []))
 # 6 — arrogance
-hj.append(card("h-c6", H(202.3), H(212.5) - 0.02, f"""
+hj.append(card("h-c6", H(202.2), H(206.6) - 0.02, f"""
       <div class="abs tag black" style="left:20px;top:10px;padding:16px 36px"><div class="ml" style="font-size:72px;color:#f6c935">അഹങ്കാരമോ?</div><div class="en" style="font-size:32px">ARROGANCE?</div></div>
       <div class="abs tag black" style="left:380px;top:190px;padding:16px 36px"><div class="ml" style="font-size:72px;color:#f6c935">ദുരഭിമാനമോ?</div><div class="en" style="font-size:32px">FALSE PRIDE?</div></div>
       <div id="h-c6a" class="abs tag green" style="left:110px;top:400px;padding:10px 30px"><div class="ml" style="font-size:42px">അല്ലാഹുവിനെ ഭയപ്പെടുക</div><div class="en" style="font-size:28px">FEAR ALLAH</div></div>""",
     "left:90px;top:320px;width:900px;height:520px", 0, [("h-c6a", H(204.0), "pop", -2)]))
 # 7 — false allegations
-hj.append(card("h-c7", H(212.5), H(222.2) - 0.02, f"""
+hj.append(card("h-c7", H(206.6), H(215.3) - 0.02, f"""
       <div class="abs stamp" data-layout-allow-overlap style="left:0;top:40px;width:840px;border-width:12px;padding:24px 20px 18px;background:rgba(255,250,240,.75)">
         <div class="ml" style="font-size:88px;line-height:1.15">കള്ള ആരോപണങ്ങൾ</div>
         <div class="en" style="font-size:50px">FALSE ALLEGATIONS</div></div>
       <div id="h-c7a" class="abs tag black" style="left:180px;top:360px;padding:10px 30px;text-align:center"><div class="ml" style="font-size:46px;color:#f6c935">അവസാനിപ്പിക്കുക</div><div class="en" style="font-size:28px">END THEM</div></div>""",
-    "left:120px;top:330px;width:840px;height:520px", -4, [("h-c7a", H(215.4), "pop", 2)]))
+    "left:120px;top:330px;width:840px;height:520px", -4, [("h-c7a", H(212.5), "pop", 2)]))
 # 8 — the right way
-hj.append(card("h-c8", H(222.2), HAM_DUR, f"""
+hj.append(card("h-c8", H(222.1), HAM_DUR, f"""
       <div class="note abs" style="left:0;top:0;width:860px;height:470px"></div>
       <div id="h-c8a" class="abs" style="left:110px;top:50px"><span class="tag yellow en" style="font-size:36px">1</span> <span class="tag white ml" style="font-size:40px">പണ്ഡിതരുടെ മുന്നിൽ</span> <span class="en" style="font-size:28px;color:#333">BEFORE THE SCHOLARS</span></div>
       <div id="h-c8b" class="abs" style="left:110px;top:170px"><span class="tag yellow en" style="font-size:36px">2</span> <span class="tag white ml" style="font-size:40px">സത്യം മനസ്സിലാക്കുക</span> <span class="en" style="font-size:28px;color:#333">FIND THE TRUTH</span></div>
@@ -340,7 +341,8 @@ qitems = qs["questions"]
 qbody, qjs = [], []
 t_q = 1.2
 for i, (kn, en, ml) in enumerate(qitems):
-    d = r2(max(QD, 2.5 + 0.28 * len(en.split())))
+    d = r2(max(4.5, vlen(f'q{i}') + 1.6))
+    qbody.append(vtag(f'q{i}-vo', f'q{i}', t_q + 0.5))
     s, e = r2(t_q), r2(t_q + d)
     t_q += d
     big = len(kn) > 110
@@ -355,7 +357,8 @@ for i, (kn, en, ml) in enumerate(qitems):
     qjs.append(f'    pop("#q{i} .ci", {s}, {(-1.5 if i % 2 else 1.5)}); tl.to("#q{i} .ci", {{ scale: 1.03, duration: {r2(d - 0.8)}, ease: "none" }}, {r2(s + 0.4)}); out("#q{i} .ci", {e});')
 c = qs["courage"]
 c_s = r2(t_q)
-c_e = r2(c_s + 3.5)
+c_e = r2(c_s + vlen('courage') + 1.3)
+qbody.append(vtag('q-cour-vo', 'courage', c_s + 0.4))
 qbody.append(
     f'    <div id="q-cour" class="clip abs center" style="top:520px" data-start="{c_s}" data-duration="{r2(c_e - c_s)}" data-track-index="4"><div class="ci">'
     f'<div class="stamp" data-layout-allow-overlap style="display:inline-block;border-width:12px;padding:20px 40px"><div class="kn" style="font-size:64px">{E(c[0])}</div><div class="en" style="font-size:40px">{E(c[1].upper())}</div><div class="ml" style="font-size:40px">{E(c[2])}</div></div></div></div>'
@@ -363,7 +366,8 @@ qbody.append(
 qjs.append(f'    stamp("#q-cour .ci", {c_s}, -5); out("#q-cour .ci", {c_e});')
 af = qs["afraid"]
 af_s = c_e
-QUEST = r2(af_s + 6.0)
+QUEST = r2(af_s + vlen('afraid') + 2.0)
+qbody.append(vtag('q-af-vo', 'afraid', af_s + 0.5))
 qbody.append(
     f'    <div id="q-af" class="clip abs center" style="top:430px" data-start="{af_s}" data-duration="{r2(QUEST - af_s)}" data-track-index="4"><div class="ci">'
     f'<div class="tag red" style="padding:26px 40px;max-width:900px"><div class="kn" style="font-size:60px">{E(af[0])}</div><div class="en" style="font-size:44px">{E(af[1].upper())}</div><div class="ml" style="font-size:44px">{E(af[2])}</div></div></div></div>'
@@ -374,18 +378,21 @@ quest_body = q_head + "\n" + "\n".join(qbody) + "\n" + frame_html("q", '<img cla
 quest_js = '    pop("#q-head", 0, 0);\n' + "\n".join(qjs)
 
 # ---------------------------------------------------------------- ENDING
-END = 6.0
+END = r2(0.3 + vlen('answer') + 0.5 + vlen('lamp') + 1.5)
 an, lp = qs["answer"], qs["lamp"]
 end_body = f"""
     <div id="e-a" class="abs center" style="top:380px"><div class="tag black" style="padding:20px 40px"><div class="kn" style="font-size:72px;color:#f6c935">{E(an[0])}</div><div class="en" style="font-size:44px;color:#fff">{E(an[1].upper())}</div><div class="ml" style="font-size:40px;color:#fff">{E(an[2])}</div></div></div>
     <div id="e-b" class="abs center" style="top:760px"><div class="stamp" data-layout-allow-overlap style="display:inline-block;max-width:960px"><div class="kn" style="font-size:44px">{E(lp[0])}</div><div class="en" style="font-size:30px">{E(lp[1].upper())}</div><div class="ml" style="font-size:34px">{E(lp[2])}</div></div></div>
 {frame_html("e", '<img class="pic" src="assets/afthab.jpg" alt="">', "Afthab Sir", "TARBIYA · MANGALORE VERSION")}"""
-end_js = '    stamp("#e-a", 0.1, -2); stamp("#e-b", 1.2, -4);'
+LAMP_AT = r2(0.3 + vlen("answer") + 0.5)
+end_body += "\n" + vtag("e-vo1", "answer", 0.3) + "\n" + vtag("e-vo2", "lamp", LAMP_AT)
+end_js = f'    stamp("#e-a", 0.1, -2); stamp("#e-b", {LAMP_AT - 0.2}, -4);'
 
 # ---------------------------------------------------------------- BG
 bg_body = """
     <img id="bg-paper" class="abs" src="assets/paper-map.jpg" alt="" style="left:0;top:0;width:1080px;height:1920px">
-    <img id="bg-torn" class="abs" src="assets/torn-dark.png" alt="" style="left:0;top:1500px;width:1080px;height:760px;z-index:3">"""
+    <img id="bg-torn" class="abs" src="assets/torn-dark.png" alt="" style="left:0;top:1500px;width:1080px;height:760px;z-index:3">
+    <div id="bg-title" class="abs center" style="top:160px;z-index:4"><div class="tag black" style="padding:8px 14px;box-shadow:0 8px 18px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:16px"><img src="assets/afthab.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:68% 40%;border:4px solid #fff"><span class="en" style="font-size:54px;color:#fff">AFTHAB</span><span class="en" style="font-size:54px;color:#f6c935">VS</span><span class="en" style="font-size:54px;color:#fff">HAMRAS</span><img src="assets/hamras.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 35%;border:4px solid #fff"></div></div>"""
 
 # ---------------------------------------------------------------- assemble
 order = [
