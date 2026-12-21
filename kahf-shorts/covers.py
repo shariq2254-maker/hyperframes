@@ -26,6 +26,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
 body { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: url("{A}/img/ground.jpg") center/cover; font-family: C, sans-serif; }
 #head { position: absolute; left: 60px; top: 230px; display: flex; align-items: center; gap: 18px; }
 #head img { width: 160px; height: 160px; border-radius: 50%; box-shadow: 0 0 0 5px {acc}, 0 10px 20px rgba(0,0,0,.5); }
+.pills { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-left: 6px; }
 .pill { padding: 6px 20px 8px; border-radius: 12px; font-weight: 900; font-size: 48px; letter-spacing: .05em; box-shadow: 0 8px 16px rgba(0,0,0,.4); }
 #shorts { background: {stamp}; color: #fff; }
 #series { background: linear-gradient(160deg, {f1}, {f2}); border: 2px solid {acc}; color: {light}; font-family: O; font-weight: 600; font-size: 40px; }
@@ -50,7 +51,7 @@ body { width: 1080px; height: 1920px; position: relative; overflow: hidden; back
 #socials { position: absolute; left: 60px; top: 1752px; width: 960px; height: 82px; mix-blend-mode: screen; }
 #logo { position: absolute; left: 440px; top: {ly}px; width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 0 0 5px {acc}, 0 10px 20px rgba(0,0,0,.5); }
 </style></head><body>
-<div id="head"><img src="{A}/img/ksa-logo.png"><div class="pill" id="shorts">SHORTS</div><div class="pill" id="series">AL-KAHF SERIES</div></div>
+<div id="head"><img src="{A}/img/ksa-logo.png"><img src="{A}/img/youth-logo.png"><div class="pills"><div class="pill" id="shorts">SHORTS</div><div class="pill" id="series">AL-KAHF SERIES</div></div></div>
 <div id="kahf" dir="rtl" lang="ar">سُورَةُ الْكَهْف</div>
 <div id="kahf2">SŪRAH AL-KAHF · LESSONS</div>
 <div id="part"><div class="k">PART</div><div class="n">{n}</div></div>

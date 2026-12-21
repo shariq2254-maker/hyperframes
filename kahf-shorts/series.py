@@ -489,6 +489,10 @@ INDEX = """<!doctype html>
       #socials { position: absolute; left: 60px; top: 1752px; width: 960px; height: 82px; mix-blend-mode: screen; z-index: 2; }
       #head { position: absolute; left: 56px; top: 226px; width: 960px; height: 150px; z-index: 7; }
       #head-logo { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%; box-shadow: 0 0 0 4px #f0c64f, 0 8px 18px rgba(0,0,0,0.5); }
+      #youth { position: absolute; left: 520px; top: 1590px; width: 520px; height: 130px; z-index: 3; display: flex; align-items: center; gap: 20px; }
+      #youth img { width: 124px; height: 124px; border-radius: 50%; box-shadow: 0 0 0 4px #f0c64f, 0 8px 18px rgba(0,0,0,0.5); }
+      #youth .yk { font-family: "Oswald HF", sans-serif; font-weight: 600; font-size: 40px; letter-spacing: 0.06em; color: #fff4d6; line-height: 1.05; }
+      #youth .yh { font-family: "Oswald HF", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.04em; color: #f0c64f; }
       #head-shorts { position: absolute; left: 172px; top: 42px; padding: 6px 18px 8px; border-radius: 10px; background: #d94436; color: #fff;
         font-family: "Cond HF", sans-serif; font-weight: 900; font-size: 44px; letter-spacing: 0.06em; box-shadow: 0 8px 16px rgba(0,0,0,0.4); }
       #head-series { position: absolute; left: 370px; top: 42px; padding: 6px 20px 8px; border-radius: 10px; border: 2px solid #f0c64f;
@@ -513,6 +517,7 @@ INDEX = """<!doctype html>
       <img id="ground" src="assets/img/navy-stars.jpg" alt="" />
       <div id="strip"></div>
       <img id="socials" src="assets/img/socials.png" alt="YouTube and Instagram: ALNOORMEDIAKSA. Facebook: KSA RIYADH UNIT" />
+      <div id="youth"><img src="assets/img/youth-logo.png" alt="KSA Youth logo" /><div><div class="yk">KSA YOUTH WING</div><div class="yh">@ksa.youth.official</div></div></div>
       <div id="head">
         <img id="head-logo" src="assets/img/ksa-logo.png" alt="Karnataka Salafi Association, Riyadh Unit" />
         <div id="head-shorts">SHORTS</div>
@@ -539,7 +544,7 @@ INDEX = """<!doctype html>
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#head", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.1);
       tl.fromTo("#head-shorts", { scale: 1 }, { keyframes: [{ scale: 1.12, duration: 0.18 }, { scale: 1, duration: 0.3 }], immediateRender: false }, 0.7);
-      tl.to(["#photo", "#name"], { opacity: 0, y: 40, duration: 0.45, ease: "power2.in" }, %VOICE%);
+      tl.to(["#photo", "#name", "#youth"], { opacity: 0, y: 40, duration: 0.45, ease: "power2.in" }, %VOICE%);
 %CAM%
       window.__timelines["main"] = tl;
     </script>
