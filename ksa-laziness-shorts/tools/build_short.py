@@ -15,6 +15,8 @@ import html, json, os, random, re, shutil, statistics, subprocess, sys
 spec_path, out_dir, src, faces_path, assets_src = sys.argv[1:6]
 spec = json.load(open(spec_path))
 faces = json.load(open(faces_path))
+gaze = json.load(open(sys.argv[6])) if len(sys.argv) > 6 else []
+GAZE_THR = float(os.environ.get("GAZE_THR", "1.5"))
 
 W, H = 1080, 1920
 SRC_W, SRC_H = 2560, 1440
@@ -189,6 +191,27 @@ outro = f"""<template>
 </template>
 """
 
+# ---- eye-contact push-ins ---------------------------------------------------
+part = spec.get("part", 1)
+seq = [g for g in gaze if start <= g[0] <= end]
+def looking(i):
+    win = [g[1] for g in seq[max(0, i - 2):i + 3] if g[1] is not None]
+    return bool(win) and statistics.median(win) <= GAZE_THR
+states = [(round(g[0] - start, 2), looking(i)) for i, g in enumerate(seq)]
+runs = []
+for t, st in states:
+    if runs and runs[-1][1] == st: runs[-1][2] = t + 0.5
+    else: runs.append([t, st, t + 0.5])
+# drop eye-contact runs under 2.5 s, then merge neighbours
+runs = [r for r in runs if r[1] and r[2] - r[0] >= 2.5]
+eye_share = sum(r[2] - r[0] for r in runs) / dur if dur else 0
+push = ['      tl.set("#frame", {{ scale: 1, transformOrigin: "50% 59%" }}, 0);'.replace("{{", "{").replace("}}", "}")]
+for a, _, b in runs:
+    a = max(a, 0.0); b = min(b, dur)
+    push.append(f'      tl.to("#frame", {{ scale: 1.1, duration: 0.7, ease: "power2.inOut" }}, {round(a, 2)});')
+    push.append(f'      tl.to("#frame", {{ scale: 1, duration: 0.7, ease: "power2.inOut" }}, {round(max(b - 0.7, a + 0.7), 2)});')
+push_js = "\n".join(push)
+
 # ---- root ----------------------------------------------------------------------
 grain = ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>"
          "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/>"
@@ -210,7 +233,14 @@ index = f"""<!doctype html>
       #frame {{ position: absolute; left: 0; top: {PANEL_TOP}px; width: 1080px; height: 1080px; overflow: hidden;
           -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 110px, #000 760px, transparent 1080px);
                   mask-image: linear-gradient(to bottom, transparent 0, #000 110px, #000 760px, transparent 1080px); }}
-      #brand-logo {{ position: absolute; left: 323px; top: 92px; width: 434px; height: 164px; }}
+      #brand-logo {{ position: absolute; left: 44px; top: 98px; width: 397px; height: 150px; }}
+      #series {{ position: absolute; left: 470px; top: 104px; width: 570px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }}
+      #series-shorts {{ background: #c8281d; color: #fff; font-family: "Archivo", sans-serif; font-weight: 900; font-size: 30px; letter-spacing: .1em; padding: 4px 16px 6px; transform: rotate(-1.5deg); }}
+      #series-kn {{ background: #f4efe2; color: #141210; font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 34px; line-height: 1.15; padding: 6px 16px 2px; transform: rotate(1deg); white-space: nowrap; }}
+      #series-kn b {{ background: #f5d21b; padding: 0 8px; font-weight: 800; }}
+      #series-en {{ color: #f4efe2; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .12em; padding-left: 4px; }}
+      @font-face {{ font-family: "Anek Kannada"; font-weight: 800; src: url("assets/fonts/anek-kannada-kn.woff2") format("woff2"); unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }}
+      @font-face {{ font-family: "Anek Kannada"; font-weight: 800; src: url("assets/fonts/anek-kannada-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }}
       #speaker-tag {{ position: absolute; left: 0; top: 1652px; width: 1080px; text-align: center; }}
       #speaker-tag span {{ display: inline-block; background: #141210; color: #f4efe2; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 22px; transform: rotate(-1deg); }}
       #socials {{ position: absolute; left: 40px; top: 1758px; width: 1000px; height: 86px; mix-blend-mode: screen; }}
@@ -226,6 +256,11 @@ index = f"""<!doctype html>
       </div>
       <div id="grain"></div>
       <img id="brand-logo" src="assets/ksa-logo-combined.png" alt="Karnataka Salafi Association Riyadh Unit and KSA Youth logo" />
+      <div id="series" class="clip" data-start="0" data-duration="{dur}" data-track-index="5" data-layout-allow-safe-zone>
+        <div id="series-shorts">SHORTS</div>
+        <div id="series-kn">ಸೋಮಾರಿತನ ಸರಣಿ · <b>ಭಾಗ {part}</b></div>
+        <div id="series-en">LAZINESS SERIES · PART {part}</div>
+      </div>
       <div id="speaker-tag" class="clip" data-start="0" data-duration="{dur}" data-track-index="4" data-layout-allow-safe-zone><span>{E(spec.get("speaker", "Ustadh Hisham Al-Hikami"))}</span></div>
       <img id="socials" src="assets/socials.png" alt="YouTube and Instagram: ALNOORMEDIAKSA. Facebook: KSA Riyadh Unit" />
       <div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="0" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>
@@ -234,7 +269,7 @@ index = f"""<!doctype html>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
-      tl.fromTo("#frame", {{ scale: 1 }}, {{ scale: 1.06, duration: {dur}, ease: "none", transformOrigin: "50% 58%" }}, 0);
+{push_js}
       window.__timelines["main"] = tl;
     </script>
   </body>
@@ -244,4 +279,4 @@ open(f"{out_dir}/index.html", "w").write(index)
 open(f"{out_dir}/compositions/title.html", "w").write(title)
 open(f"{out_dir}/compositions/captions.html", "w").write(captions)
 open(f"{out_dir}/compositions/outro.html", "w").write(outro)
-print(json.dumps({"id": spec["id"], "dur": dur, "crop": [x0, y0, CROP], "faces": len(pts)}))
+print(json.dumps({"id": spec["id"], "dur": dur, "crop": [x0, y0, CROP], "faces": len(pts), "eye_contact": round(eye_share, 2), "pushins": len(runs)}))

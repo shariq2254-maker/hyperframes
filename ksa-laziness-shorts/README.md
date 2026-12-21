@@ -1,32 +1,58 @@
-# How Laziness Is Stopping You (Part 2): Shorts
+# Laziness Series (ಸೋಮಾರಿತನ ಸರಣಿ): 10 shorts
 
-Five vertical shorts (1080×1920, 30 fps) cut from *How Laziness Is Stopping You! Part 2* by
-Ustadh Hisham Al-Hikami (Beary speech, KSA Riyadh Unit). The layout puts the speaker's face in the
-centre, with a yellow torn-paper title in Kannada and English, Kannada subtitle strips with a
-yellow keyword, a small English line underneath, KSA Riyadh + KSA Youth branding, and a 6-second
-closing card with the Instagram and app QR codes.
+Ten vertical shorts (1080×1920, 30 fps) cut from *How Laziness Is Stopping You! Part 2* by
+Ustadh Hisham Al-Hikami (Beary speech, KSA Riyadh Unit), in lecture order.
 
-| Short | Source | Title (Kannada / English) |
-|---|---|---|
-| `short-01` | 3:16–3:35 | 20 ವರ್ಷಗಳ ಯೋಜನೆ ಇನ್ನೂ ಆರಂಭವಾಗಿಲ್ಲ! / 20 years of plans. Still not started. |
-| `short-02` | 4:38–5:19 | ದೌರ್ಬಲ್ಯವೋ? ಸೋಮಾರಿತನವೋ? / Weakness or laziness? |
-| `short-03` | 20:48–22:05 | ನಾವು ಕಳೆದುಕೊಳ್ಳುವ ಎರಡು ಅನುಗ್ರಹಗಳು / Two blessings we waste |
-| `short-04` | 27:27–28:26 | ಸಮಯ ವ್ಯರ್ಥ ಸಾವಿಗಿಂತ ಕಠಿಣ / Wasting time is worse than death |
-| `short-05` | 12:48–14:10 | ವಿಶ್ರಾಂತಿ ಇದೆ, ಮನಶ್ಶಾಂತಿ ಇಲ್ಲ / Rest, but no peace of mind |
+Each part has:
+- the KSA Riyadh + KSA Youth logo and a SHORTS · ಸೋಮಾರಿತನ ಸರಣಿ · ಭಾಗ N / LAZINESS SERIES · PART N header
+- a face-centred speaker crop that pushes in while he looks into the camera
+- a yellow torn-paper title in Kannada and English
+- Kannada subtitle strips with yellow keywords and an English line underneath
+- the speaker name tag and the social-handles strip
+- a 6-second closing card with the Instagram and app QR codes
 
-Rendered files go to `renders/` (not in git). Post captions: `POST_CAPTIONS.md`.
+| Part | Source | Length | Title (Kannada / English) |
+|---|---|---|---|
+| 1 | 3:16–3:35 | 0:19 | 20 ವರ್ಷಗಳ ಯೋಜನೆ ಇನ್ನೂ ಆರಂಭವಾಗಿಲ್ಲ! / 20 years of plans. Still not started. |
+| 2 | 4:38–5:19 | 0:41 | ದೌರ್ಬಲ್ಯವೋ? ಸೋಮಾರಿತನವೋ? / Weakness or laziness? |
+| 3 | 7:47–8:33 | 0:46 | ನಮಗೆ ಆರಾಮ ಬೇಕು, ಶ್ರಮ ಬೇಡ / We love comfort, we hate effort |
+| 4 | 11:35–12:20 | 0:45 | ನಿಮ್ಮ ಫಾರ್ಮ್ ಕಳೆದುಕೊಳ್ಳಬೇಡಿ / Don't lose your form |
+| 5 | 12:48–14:10 | 1:22 | ವಿಶ್ರಾಂತಿ ಇದೆ, ಮನಶ್ಶಾಂತಿ ಇಲ್ಲ / Rest, but no peace of mind |
+| 6 | 14:43–16:11 | 1:28 | ದೊಡ್ಡ ಯೋಜನೆಗಳು… 50ರಲ್ಲೂ ಅದೇ ಸ್ಥಿತಿ / Big plans… still the same at 50 |
+| 7 | 16:27–17:10 | 0:43 | ತಡರಾತ್ರಿ, ತಪ್ಪಿದ ಫಜ್ರ್ / Late nights, missed Fajr |
+| 8 | 20:48–22:05 | 1:17 | ನಾವು ಕಳೆದುಕೊಳ್ಳುವ ಎರಡು ಅನುಗ್ರಹಗಳು / Two blessings we waste |
+| 9 | 25:41–26:55 | 1:13 | ನಿಮಗೆ ಬುದ್ಧಿ ಕೊಡಲಾಗಿದೆ / You were given a mind |
+| 10 | 27:27–28:26 | 0:59 | ಸಮಯ ವ್ಯರ್ಥ ಸಾವಿಗಿಂತ ಕಠಿಣ / Wasting time is worse than death |
+
+Lengths are the speech only; each part adds the 6-second closing card.
+
+Videos: `renders/` (not in git). Covers: `covers/`. Post captions: `POST_CAPTIONS.md`.
 
 ## Rebuilding
 
-`tools/build_short.py <spec.json> <out_dir> <source_video> <faces.json> <assets_dir>` writes one
-project. Each `tools/specs/short-NN.json` holds the cut times, the titles and the subtitles
-("|" splits Kannada lines, `**word**` gets the yellow highlight). `tools/faces.json` is the
-per-second face and eye position (`tools/faces.py`, OpenCV YuNet); `tools/transcript-en.txt` is
-the Whisper (medium) English translation the subtitles were written from. The source video
-(873 MB) is not in git.
+```bash
+GAZE_THR=1.45 python3 tools/build_short.py tools/specs/part-NN.json part-NN <source_video> \
+  tools/faces.json <assets_dir> tools/gaze.json
+```
+
+- `tools/specs/part-NN.json`: cut times, titles and subtitles ("|" splits Kannada lines;
+  `**word**` gets the yellow highlight).
+- `tools/faces.json` (`faces.py`): the face and eye position once per second, which sets the crop.
+- `tools/gaze.json` (`gaze.py`): head pitch twice per second. At 1.45 or below he is looking into
+  the camera, and the frame pushes in.
+- `tools/covers.py` + `shoot_covers.js` make the covers from eye-contact frames.
+- `tools/transcript-en.txt`: the Whisper (medium) English translation the subtitles were written
+  from.
+
+The source video (873 MB) and `<assets_dir>` (fonts, GSAP, logos) are not in git; the logos come
+from `KSA Shorts/Logos` on the `claude/hopeful-fermi-cngbv8` branch.
 
 ## Before posting
 
 The speech is in Beary. Subtitles went Beary → English (machine translation) → Kannada
-(hand-written from the English). Have a Kannada speaker proofread every subtitle and title, and
-check the hadith (short 3) and the Ibn al-Qayyim quote (short 4) wording against the sources.
+(hand-written from the English). Have a Kannada speaker proofread every subtitle and title. Also
+check these against their sources:
+- the hadith in Part 8 (Bukhari: health and free time)
+- the Ibn al-Qayyim quote in Part 10
+- the readings in Part 4 ("tawfiq"), Part 7 ("Subh bang" read as the Fajr adhan; 8 and 12
+  o'clock) and Part 9 (the comparison with animals)
