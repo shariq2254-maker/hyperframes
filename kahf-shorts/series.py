@@ -245,10 +245,10 @@ def build(part, out_dir):
     )
     outro.parts.append(
         '<div id="outro-apps" class="cut apps" data-in="1.2" data-fx="flip" data-rot="0" style="left:40px;top:1062px;width:1000px;z-index:5">'
-        '<div class="apps-k">DOWNLOAD FREE</div><div class="apps-h">Qur’an &amp; Duas in your pocket</div><div class="apps-l">ENGLISH · KANNADA · URDU · MALAYALAM · TAMIL</div>'
+        '<div class="apps-k">DOWNLOAD FREE</div><div class="apps-h">Qur’an &amp; Duas in your pocket</div>'
         '<div class="apps-row"><div class="apps-col">'
-        '<img class="tile" src="assets/img/app-quran.png" alt="Quran in Kannada app" />'
-        '<img class="tile" src="assets/img/app-hisnul.png" alt="Hisnul Muslim app: daily duas and adhkar" /></div>'
+        '<div class="app"><img class="tile" src="assets/img/app-quran.png" alt="Quran in Kannada app" /><div class="apps-l">KANNADA</div></div>'
+        '<div class="app"><img class="tile" src="assets/img/app-hisnul.png" alt="Hisnul Muslim app: daily duas and adhkar" /><div class="apps-l">ENGLISH · KANNADA · URDU · MALAYALAM · TAMIL</div></div></div>'
         '<div class="apps-scan"><img class="qr" src="assets/img/app-qr.png" alt="QR code to download the apps" />'
         '<div class="apps-k">SCAN ME</div></div></div></div>'
     )
@@ -310,11 +310,11 @@ CARD_CSS = """
     .ig-cap { margin-top: 22px; text-align: center; font-family: "Oswald HF", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.1em; color: #fff4d6; white-space: nowrap; }
     .apps { padding: 26px 34px 30px; border-radius: 24px; background: #03241d; border: 4px solid #f0c814; box-shadow: 0 20px 44px rgba(0,0,0,0.6); }
     .apps-k { font-family: "Oswald HF", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.18em; color: #f0c814; }
-    .apps-h { font-family: "Cond HF", sans-serif; font-weight: 900; font-size: 56px; line-height: 1.05; color: #ffffff; margin: 4px 0 6px; }
-    .apps-l { font-family: "Oswald HF", sans-serif; font-weight: 500; font-size: 30px; letter-spacing: 0.06em; color: #ffffff; opacity: 0.92; margin: 0 0 16px; }
+    .apps-h { font-family: "Cond HF", sans-serif; font-weight: 900; font-size: 56px; line-height: 1.05; color: #ffffff; margin: 4px 0 16px; }
+    .apps-l { font-family: "Oswald HF", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: 0.06em; color: #ffffff; opacity: 0.92; margin: 6px 0 0; white-space: nowrap; }
     .apps-row { display: flex; align-items: center; justify-content: space-between; }
     .apps-col { display: flex; flex-direction: column; gap: 14px; }
-    .apps-col .tile { display: block; height: 186px; width: auto; }
+    .apps-col .tile { display: block; height: 160px; width: auto; }
     .apps-scan { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .apps-scan .qr { display: block; width: 300px; height: 300px; image-rendering: pixelated; }
     .qcard { padding: 56px 46px 34px; display: flex; flex-direction: column; align-items: center; justify-content: center;
