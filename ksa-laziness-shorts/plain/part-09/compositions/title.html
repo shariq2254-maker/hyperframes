@@ -1,0 +1,26 @@
+<template>
+  <style>
+    @font-face { font-family: "Anek Kannada"; font-weight: 800; src: url("assets/fonts/anek-kannada-kn.woff2") format("woff2"); unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+    @font-face { font-family: "Anek Kannada"; font-weight: 800; src: url("assets/fonts/anek-kannada-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Archivo"; font-weight: 100 900; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; }
+    #title-card { position: absolute; left: 0; top: 276px; width: 1080px; display: flex; flex-direction: column; align-items: center; overflow: visible; }
+    #title-paper { background: #f5d21b; padding: 20px 44px 16px; clip-path: polygon(0.0% 3.6%,5.6% 4.6%,11.1% 5.9%,16.7% 5.4%,22.2% 4.9%,27.8% 2.7%,33.3% 2.4%,38.9% 4.4%,44.4% 0.7%,50.0% 2.7%,55.6% 4.6%,61.1% 5.5%,66.7% 0.7%,72.2% 5.1%,77.8% 5.8%,83.3% 5.9%,88.9% 2.3%,94.4% 4.8%,100.0% 1.9%,100.0% 95.0%,94.4% 99.0%,88.9% 98.5%,83.3% 99.0%,77.8% 98.9%,72.2% 96.8%,66.7% 97.8%,61.1% 96.4%,55.6% 96.8%,50.0% 98.3%,44.4% 97.2%,38.9% 98.7%,33.3% 97.3%,27.8% 99.7%,22.2% 97.2%,16.7% 99.0%,11.1% 99.5%,5.6% 96.2%,0.0% 95.7%); transform: rotate(-1.5deg); box-shadow: 0 8px 0 rgba(0,0,0,.3); text-align: center; max-width: 980px; }
+    #title-kn { font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 64px; line-height: 1.1; color: #141210; white-space: nowrap; }
+    #title-en { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; color: #141210; margin-top: 4px; }
+    #title-tag { margin-top: 14px; background: #141210; color: #f4efe2; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; padding: 8px 18px; transform: rotate(1.2deg); clip-path: polygon(0.0% 7.8%,10.0% 1.4%,20.0% 3.8%,30.0% 7.7%,40.0% 1.6%,50.0% 7.1%,60.0% 1.0%,70.0% 7.3%,80.0% 5.3%,90.0% 0.3%,100.0% 5.3%,100.0% 92.8%,90.0% 97.5%,80.0% 96.5%,70.0% 92.2%,60.0% 98.8%,50.0% 97.6%,40.0% 99.3%,30.0% 97.9%,20.0% 92.7%,10.0% 92.4%,0.0% 97.8%); }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="title-card" class="clip" data-layout-allow-safe-zone data-start="0" data-duration="73.4" data-track-index="0">
+      <div id="title-paper">
+        <div id="title-kn"><div class="tl">ನಿಮಗೆ ಬುದ್ಧಿ</div><div class="tl">ಕೊಡಲಾಗಿದೆ</div></div>
+        <div id="title-en" data-var-text="titleEn">You were given a mind</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title-paper", { scale: 1.08, rotation: -4 }, { scale: 1, rotation: -1.5, duration: 0.45, ease: "back.out(2)" }, 0);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

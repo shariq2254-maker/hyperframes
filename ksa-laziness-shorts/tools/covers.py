@@ -5,6 +5,7 @@ def b64(p): return base64.b64encode(open(p,"rb").read()).decode()
 fonts={k:b64(f"{S}/assets_common/{k}.woff2") for k in ["anek-kannada-kn","anek-kannada-latin","archivo-latin"]}
 logo=b64(f"{S}/assets_common/ksa-logo-combined.png")
 pages=[]
+VARIANTS=[('series',True),('plain',False)]
 for n in range(1,11):
     sp=json.load(open(f"{S}/specs/part-{n:02d}.json")); st,en=sp["start"],sp["end"]
     seq=[g for g in gaze if st+1<=g[0]<=en-1 and g[1]]
@@ -13,7 +14,8 @@ for n in range(1,11):
     img=f"{S}/work/cover-{n:02d}.jpg"
     subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{t:.2f}","-i",f"{P}/part-{n:02d}/assets/speaker.mp4","-frames:v","1","-q:v","2",img],check=True)
     kn="".join(f"<div>{html.escape(x)}</div>" for x in sp["title_kn"].split("|"))
-    pages.append((n,f"""<!doctype html><html><head><meta charset=utf-8><style>
+    for vname,ser in VARIANTS:
+        pages.append((f"{vname}-{n:02d}",f"""<!doctype html><html><head><meta charset=utf-8><style>
 @font-face{{font-family:AK;font-weight:800;src:url(data:font/woff2;base64,{fonts['anek-kannada-kn']});unicode-range:U+0C80-0CFF,U+200C-200D}}
 @font-face{{font-family:AK;font-weight:800;src:url(data:font/woff2;base64,{fonts['anek-kannada-latin']});unicode-range:U+0000-00FF,U+2000-206F}}
 @font-face{{font-family:AR;font-weight:100 900;src:url(data:font/woff2;base64,{fonts['archivo-latin']})}}
@@ -30,8 +32,7 @@ for n in range(1,11):
 #tp{{background:#f5d21b;padding:26px 48px 20px;transform:rotate(-1.5deg);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.35);max-width:1020px}}
 #tk{{font:800 84px/1.1 AK;color:#141210;white-space:nowrap}} #te{{font:900 36px AR;letter-spacing:.05em;text-transform:uppercase;color:#141210;margin-top:8px}}
 #sp{{position:absolute;left:0;top:1640px;width:1080px;text-align:center}} #sp span{{background:#141210;color:#f4efe2;font:800 28px AR;letter-spacing:.08em;padding:10px 22px;text-transform:uppercase}}
-</style></head><body><div id=ph></div><img id=logo src="data:image/png;base64,{logo}">
-<div id=sh><div class=r>SHORTS</div><div class=k>ಸೋಮಾರಿತನ ಸರಣಿ · <b>ಭಾಗ {n}</b></div><div class=e>LAZINESS SERIES · PART {n}</div></div>
-<div id=pn>#{n}</div><div id=t><div id=tp><div id=tk>{kn}</div><div id=te>{html.escape(sp['title_en'])}</div></div></div>
+</style></head><body><div id=ph></div><img id=logo style="{'' if ser else 'left:323px;top:92px;width:434px;height:164px'}" src="data:image/png;base64,{logo}">
+{f'<div id=sh><div class=r>SHORTS</div><div class=k>ಸೋಮಾರಿತನ ಸರಣಿ · <b>ಭಾಗ {n}</b></div><div class=e>LAZINESS SERIES · PART {n}</div></div><div id=pn>#{n}</div>' if ser else ''}<div id=t><div id=tp><div id=tk>{kn}</div><div id=te>{html.escape(sp['title_en'])}</div></div></div>
 <div id=sp><span>Ustadh Hisham Al-Hikami</span></div></body></html>"""))
 open(f"{S}/work/covers.json","w").write(json.dumps(pages))

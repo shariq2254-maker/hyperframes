@@ -21,7 +21,7 @@ GAZE_THR = float(os.environ.get("GAZE_THR", "1.5"))
 W, H = 1080, 1920
 SRC_W, SRC_H = 2560, 1440
 BANNER_TOP = 1110          # burned-in lower-third starts here in the source
-CROP = 900                 # square source crop -> 1080 panel (x1.2)
+CROP = 1100                # square source crop -> 1080 panel (wider, less zoom)
 PANEL_TOP = 300
 EYE_TARGET = 940           # where the eye line lands on the 1920 canvas
 
@@ -36,18 +36,41 @@ if pts:
 else:
     fx, ey = 0.53 * SRC_W, 0.38 * SRC_H
 scale = 1080 / CROP
-x0 = int(min(max(fx - CROP / 2, 0), SRC_W - CROP))
+x0 = int(min(max(fx - CROP * 0.30, 0), SRC_W - CROP))   # face left of centre: looking room on the side he faces
 y0 = int(ey - (EYE_TARGET - PANEL_TOP) / scale)
 y0 = min(max(y0, 0), BANNER_TOP - CROP)
 
 os.makedirs(f"{out_dir}/assets/fonts", exist_ok=True)
 os.makedirs(f"{out_dir}/compositions", exist_ok=True)
+# ---- face-following crop: smoothed per-second face x -> sendcmd keyframes -------
+FACE_POS = float(os.environ.get("FACE_POS", "0.36"))   # where the face sits across the crop
+per = {int(f[0]): f[1] * SRC_W for f in faces if f[1] is not None}
+xs, last = [], fx
+for sec in range(int(start) - 3, int(end) + 4):
+    last = per.get(sec, last); xs.append((sec, last))
+def smooth(i, k=3):
+    w = [v for _, v in xs[max(0, i - k):i + k + 1]]
+    return sum(w) / len(w)
+keys = [(sec, min(max(smooth(i) - CROP * FACE_POS, 0), SRC_W - CROP)) for i, (sec, _) in enumerate(xs)]
+os.makedirs(f"{out_dir}/assets", exist_ok=True)
+cmd_lines = []
+t = 0.0
+while t <= dur + 0.01:
+    src_t = start + t
+    a = max(k for k in keys if k[0] <= src_t) if any(k[0] <= src_t for k in keys) else keys[0]
+    b = min((k for k in keys if k[0] > src_t), default=a)
+    xv = a[1] if b[0] == a[0] else a[1] + (b[1] - a[1]) * (src_t - a[0]) / (b[0] - a[0])
+    cmd_lines.append(f"{t:.3f} crop x {int(xv)};")
+    t += 1 / 24
+cmd_path = f"{out_dir}/../.crop-{spec['id']}.cmd"
+open(cmd_path, "w").write("\n".join(cmd_lines))
+x0 = int(cmd_lines[0].split()[-1].rstrip(";"))
 clip = f"{out_dir}/assets/speaker.mp4"
 if not os.path.exists(clip) or spec.get("recut"):
     subprocess.run([
         "ffmpeg", "-v", "error", "-y", "-ss", f"{start}", "-t", f"{dur}", "-i", src,
-        "-vf", f"crop={CROP}:{CROP}:{x0}:{y0},scale=1080:1080:flags=lanczos,fps=30",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-g", "30", "-pix_fmt", "yuv420p",
+        "-vf", f"fps=24,sendcmd=f='{cmd_path}',crop={CROP}:{CROP}:{x0}:{y0},scale=1080:1080:flags=lanczos",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-g", "24", "-pix_fmt", "yuv420p",
         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         clip], check=True)
 for f in os.listdir(assets_src):
@@ -193,6 +216,7 @@ outro = f"""<template>
 
 # ---- eye-contact push-ins ---------------------------------------------------
 part = spec.get("part", 1)
+SERIES = os.environ.get("SERIES", "1") != "0"
 seq = [g for g in gaze if start <= g[0] <= end]
 def looking(i):
     win = [g[1] for g in seq[max(0, i - 2):i + 3] if g[1] is not None]
@@ -208,7 +232,7 @@ eye_share = sum(r[2] - r[0] for r in runs) / dur if dur else 0
 push = ['      tl.set("#frame", {{ scale: 1, transformOrigin: "50% 59%" }}, 0);'.replace("{{", "{").replace("}}", "}")]
 for a, _, b in runs:
     a = max(a, 0.0); b = min(b, dur)
-    push.append(f'      tl.to("#frame", {{ scale: 1.1, duration: 0.7, ease: "power2.inOut" }}, {round(a, 2)});')
+    push.append(f'      tl.to("#frame", {{ scale: 1.04, duration: 0.7, ease: "power2.inOut" }}, {round(a, 2)});')
     push.append(f'      tl.to("#frame", {{ scale: 1, duration: 0.7, ease: "power2.inOut" }}, {round(max(b - 0.7, a + 0.7), 2)});')
 push_js = "\n".join(push)
 
@@ -233,7 +257,7 @@ index = f"""<!doctype html>
       #frame {{ position: absolute; left: 0; top: {PANEL_TOP}px; width: 1080px; height: 1080px; overflow: hidden;
           -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 110px, #000 760px, transparent 1080px);
                   mask-image: linear-gradient(to bottom, transparent 0, #000 110px, #000 760px, transparent 1080px); }}
-      #brand-logo {{ position: absolute; left: 44px; top: 98px; width: 397px; height: 150px; }}
+      #brand-logo {{ position: absolute; left: {44 if SERIES else 323}px; top: {98 if SERIES else 92}px; width: {397 if SERIES else 434}px; height: {150 if SERIES else 164}px; }}
       #series {{ position: absolute; left: 470px; top: 104px; width: 570px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }}
       #series-shorts {{ background: #c8281d; color: #fff; font-family: "Archivo", sans-serif; font-weight: 900; font-size: 30px; letter-spacing: .1em; padding: 4px 16px 6px; transform: rotate(-1.5deg); }}
       #series-kn {{ background: #f4efe2; color: #141210; font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 34px; line-height: 1.15; padding: 6px 16px 2px; transform: rotate(1deg); white-space: nowrap; }}
@@ -256,11 +280,11 @@ index = f"""<!doctype html>
       </div>
       <div id="grain"></div>
       <img id="brand-logo" src="assets/ksa-logo-combined.png" alt="Karnataka Salafi Association Riyadh Unit and KSA Youth logo" />
-      <div id="series" class="clip" data-start="0" data-duration="{dur}" data-track-index="5" data-layout-allow-safe-zone>
+      {"" if SERIES else "<!--"}<div id="series" class="clip" data-start="0" data-duration="{dur}" data-track-index="5" data-layout-allow-safe-zone>
         <div id="series-shorts">SHORTS</div>
         <div id="series-kn">ಸೋಮಾರಿತನ ಸರಣಿ · <b>ಭಾಗ {part}</b></div>
         <div id="series-en">LAZINESS SERIES · PART {part}</div>
-      </div>
+      </div>{"" if SERIES else "-->"}
       <div id="speaker-tag" class="clip" data-start="0" data-duration="{dur}" data-track-index="4" data-layout-allow-safe-zone><span>{E(spec.get("speaker", "Ustadh Hisham Al-Hikami"))}</span></div>
       <img id="socials" src="assets/socials.png" alt="YouTube and Instagram: ALNOORMEDIAKSA. Facebook: KSA Riyadh Unit" />
       <div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="0" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>

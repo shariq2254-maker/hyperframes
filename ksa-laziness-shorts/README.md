@@ -26,12 +26,22 @@ Each part has:
 
 Lengths are the speech only; each part adds the 6-second closing card.
 
-Videos: `renders/` (not in git). Covers: `covers/`. Post captions: `POST_CAPTIONS.md`.
+Two versions of every part:
+- `part-NN/` → `renders/With series/`: with the SHORTS · ಸೋಮಾರಿತನ ಸರಣಿ · ಭಾಗ N header
+- `plain/part-NN/` → `renders/Without series/`: logo only, no series or part number
+
+Covers for both versions are in `covers/`. The videos are not in git. Post captions are in
+`POST_CAPTIONS.md`.
+
+Framing: a 1100 px square crop of the 2560×1440 source, about 1:1 instead of the first
+version's 1.2× zoom. The crop follows his face (smoothed per-second face position), with his
+face at 40% across, which leaves room on the side he faces. It pushes in a gentle 4% during eye
+contact.
 
 ## Rebuilding
 
 ```bash
-GAZE_THR=1.45 python3 tools/build_short.py tools/specs/part-NN.json part-NN <source_video> \
+FACE_POS=0.40 GAZE_THR=1.45 [SERIES=0] python3 tools/build_short.py tools/specs/part-NN.json part-NN <source_video> \
   tools/faces.json <assets_dir> tools/gaze.json
 ```
 
