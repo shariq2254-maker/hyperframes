@@ -403,10 +403,16 @@ LAMP_AT = r2(0.3 + vlen("answer") + 0.5)
 end_body += "\n" + vtag("e-vo1", "answer", 0.3) + "\n" + vtag("e-vo2", "lamp", LAMP_AT)
 end_js = f'    stamp("#e-a", 0.1, -2); stamp("#e-b", {LAMP_AT - 0.2}, -4);'
 
+# ---------------------------------------------------------------- OUTRO (Mangalore Dawa Info end screen)
+OUTRO = 10.0
+outro_body = f"""
+    <video id="o-vid" class="clip abs" data-start="0" data-duration="{OUTRO}" data-track-index="2" muted playsinline src="assets/outro.mp4" style="left:0;top:0;width:1080px;height:1920px;object-fit:cover"></video>"""
+
 # ---------------------------------------------------------------- BG
 bg_body = """
     <img id="bg-paper" class="abs" src="assets/paper-map.jpg" alt="" style="left:0;top:0;width:1080px;height:1920px">
     <img id="bg-torn" class="abs" src="assets/torn-dark.png" alt="" style="left:0;top:1500px;width:1080px;height:760px;z-index:3">
+    <img id="bg-logo" class="abs" src="assets/logo-round.png" alt="" style="left:480px;top:34px;width:120px;height:120px;z-index:4">
     <div id="bg-title" class="abs center" style="top:160px;z-index:4"><div class="tag black" style="padding:8px 14px;box-shadow:0 8px 18px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:16px"><img src="assets/afthab.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:68% 40%;border:4px solid #fff"><span class="en" style="font-size:54px;color:#fff">AFTHAB</span><span class="en" style="font-size:54px;color:#f6c935">VS</span><span class="en" style="font-size:54px;color:#fff">HAMRAS</span><img src="assets/hamras.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 35%;border:4px solid #fff"></div></div>"""
 
 # ---------------------------------------------------------------- assemble
@@ -418,8 +424,9 @@ order = [
     ("verdict", VERDICT, ver_body, ver_js, ""),
     ("quest", QUEST, quest_body, quest_js, ""),
     ("ending", END, end_body, end_js, ""),
+    ("outro", OUTRO, outro_body, "", ""),
 ]
-prefix = {"cover": "cv", "hamras": "h", "afthab1": "a1", "afthab2": "a2", "verdict": "v", "quest": "q", "ending": "e"}
+prefix = {"cover": "cv", "hamras": "h", "afthab1": "a1", "afthab2": "a2", "verdict": "v", "quest": "q", "ending": "e", "outro": "o"}
 os.makedirs(os.path.join(ROOT, "compositions"), exist_ok=True)
 t = 0.0
 hosts = []
