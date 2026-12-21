@@ -25,7 +25,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: url("{A}/img/ground.jpg") center/cover; font-family: C, sans-serif; }
 #head { position: absolute; left: 60px; top: 230px; display: flex; align-items: center; gap: 18px; }
-#head img { width: 120px; height: 120px; border-radius: 50%; box-shadow: 0 0 0 5px {acc}, 0 10px 20px rgba(0,0,0,.5); }
+#head img { width: 160px; height: 160px; border-radius: 50%; box-shadow: 0 0 0 5px {acc}, 0 10px 20px rgba(0,0,0,.5); }
 .pill { padding: 6px 20px 8px; border-radius: 12px; font-weight: 900; font-size: 48px; letter-spacing: .05em; box-shadow: 0 8px 16px rgba(0,0,0,.4); }
 #shorts { background: {stamp}; color: #fff; }
 #series { background: linear-gradient(160deg, {f1}, {f2}); border: 2px solid {acc}; color: {light}; font-family: O; font-weight: 600; font-size: 40px; }
@@ -56,7 +56,6 @@ body { width: 1080px; height: 1920px; position: relative; overflow: hidden; back
 <div id="part"><div class="k">PART</div><div class="n">{n}</div></div>
 <div id="title">{title}</div>
 <div id="photo"><img src="{A}/img/foot-first.jpg"></div>
-<img id="logo" src="{A}/img/ksa-logo.png">
 <div id="name"><div>Abu Mussab Al Aqari</div><br><div class="ar" dir="rtl" lang="ar">حفظه الله</div></div>
 <div id="strip"></div>
 <img id="socials" src="{A}/img/socials.png">

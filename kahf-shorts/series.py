@@ -25,7 +25,7 @@ from palettes import recolor
 HERE = Path(__file__).resolve().parent
 SHARED = HERE / "shared"
 TRANSCRIPT = json.loads((HERE / "transcript.json").read_text())
-OUTRO = 2.8  # follow card after the last word
+OUTRO = 7.0  # end card: share, Instagram QR, app downloads
 TITLE_HOLD = 2.9  # the hook title stays at least this long
 e = html.escape
 
@@ -124,7 +124,7 @@ class Scene:
         self.n += 1
         self.parts.append(
             f'<div id="{self.id}-{self.n}" class="{cls}" data-in="{self.local(at)}" data-fx="{fx}" data-rot="{ROT[slot]}" '
-            f'style="left:{x}px;top:{y}px;width:{w}px;z-index:{6 if fx == "stamp" else 2 + self.n}">{inner}</div>'
+            f'style="left:{x}px;top:{y}px;width:{w}px;z-index:{60 if fx == "stamp" else 2 + self.n}">{inner}</div>'
         )
         self.sfx.append(("thump" if fx == "stamp" else "swish", at))
 
@@ -236,13 +236,24 @@ def build(part, out_dir):
     for i in range(len(scenes) - 1):
         scenes[i].end = min(scenes[i].end, scenes[i + 1].start - 0.02)
     outro = Scene("outro", voice_end, dur)
-    outro.add(G("Share this reminder", None, "top", 66), voice_end)
-    nxt_txt = f"PART {part['n'] + 1} COMING NEXT" if not part.get("last") else "SŪRAH AL-KAHF SERIES"
-    outro.add(Wc("Follow @ALNOORMEDIAKSA", nxt_txt, "mid", 50), voice_end + 0.35)
+    nxt_txt = f"PART {part['n'] + 1} COMING NEXT" if not part.get("last") else "SŪRAH AL-KAHF SERIES · COMPLETE"
+    outro.add(G("Share this reminder", nxt_txt, "top", 64), voice_end)
     outro.parts.append(
-        f'<div id="outro-logo" class="cut logo" data-in="0.8" data-fx="pop" data-rot="0" '
-        'style="left:430px;top:800px;width:220px;height:220px;z-index:5"><img src="assets/img/ksa-logo.png" alt="KSA logo" /></div>'
+        '<div id="outro-ig" class="cut igqr" data-in="0.4" data-fx="pop" data-rot="0" style="left:330px;top:548px;width:420px;z-index:5">'
+        '<img src="assets/img/ig-qr.png" alt="Instagram QR code: @ALNOORMEDIAKSA" />'
+        '<div class="ig-cap">SCAN TO FOLLOW ON INSTAGRAM</div></div>'
     )
+    outro.parts.append(
+        '<div id="outro-apps" class="cut apps" data-in="1.2" data-fx="flip" data-rot="0" style="left:40px;top:1062px;width:1000px;z-index:5">'
+        '<div class="apps-k">DOWNLOAD FREE</div><div class="apps-h">Qur’an &amp; Duas in your pocket</div><div class="apps-l">ENGLISH · KANNADA · URDU · MALAYALAM · TAMIL</div>'
+        '<div class="apps-row"><div class="apps-col">'
+        '<img class="tile" src="assets/img/app-quran.png" alt="Quran in Kannada app" />'
+        '<img class="tile" src="assets/img/app-hisnul.png" alt="Hisnul Muslim app: daily duas and adhkar" /></div>'
+        '<div class="apps-scan"><img class="qr" src="assets/img/app-qr.png" alt="QR code to download the apps" />'
+        '<div class="apps-k">SCAN ME</div></div></div></div>'
+    )
+    outro.sfx.append(("swish", voice_end + 0.4))
+    outro.sfx.append(("swish", voice_end + 1.2))
     scenes.append(outro)
 
     # ---- write project
@@ -295,6 +306,17 @@ CARD_CSS = """
       color: #d94436; border: 7px solid #d94436; outline: 3px solid #d94436; outline-offset: 5px; padding: 2px 26px;
       border-radius: 10px; background: rgba(255, 250, 240, 0.94); }
     .cut.logo img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 5px #f0c64f, 0 12px 26px rgba(0,0,0,0.5); }
+    .igqr img { display: block; width: 420px; height: 418px; border-radius: 26px; box-shadow: 0 0 0 6px #f0c64f, 0 20px 40px rgba(0,0,0,0.55); }
+    .ig-cap { margin-top: 22px; text-align: center; font-family: "Oswald HF", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.1em; color: #fff4d6; white-space: nowrap; }
+    .apps { padding: 26px 34px 30px; border-radius: 24px; background: #03241d; border: 4px solid #f0c814; box-shadow: 0 20px 44px rgba(0,0,0,0.6); }
+    .apps-k { font-family: "Oswald HF", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.18em; color: #f0c814; }
+    .apps-h { font-family: "Cond HF", sans-serif; font-weight: 900; font-size: 56px; line-height: 1.05; color: #ffffff; margin: 4px 0 6px; }
+    .apps-l { font-family: "Oswald HF", sans-serif; font-weight: 500; font-size: 30px; letter-spacing: 0.06em; color: #ffffff; opacity: 0.92; margin: 0 0 16px; }
+    .apps-row { display: flex; align-items: center; justify-content: space-between; }
+    .apps-col { display: flex; flex-direction: column; gap: 14px; }
+    .apps-col .tile { display: block; height: 186px; width: auto; }
+    .apps-scan { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .apps-scan .qr { display: block; width: 300px; height: 300px; image-rendering: pixelated; }
     .qcard { padding: 56px 46px 34px; display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: radial-gradient(120% 90% at 50% 0%, #17448f, #0a2352); color: #fff4d6; border-radius: 18px; }
     .qcard::after { content: ""; position: absolute; inset: 14px; border: 2px solid #f0c64f; border-radius: 10px; pointer-events: none; }
@@ -465,11 +487,11 @@ INDEX = """<!doctype html>
       #ground { position: absolute; inset: 0; width: 1080px; height: 1920px; }
       #strip { position: absolute; left: 0; top: 1545px; width: 1080px; height: 375px; background: #061230; border-top: 4px solid #f0c64f; z-index: 1; }
       #socials { position: absolute; left: 60px; top: 1752px; width: 960px; height: 82px; mix-blend-mode: screen; z-index: 2; }
-      #head { position: absolute; left: 60px; top: 250px; width: 960px; height: 110px; z-index: 7; }
-      #head-logo { position: absolute; left: 0; top: 0; width: 110px; height: 110px; border-radius: 50%; box-shadow: 0 0 0 4px #f0c64f, 0 8px 18px rgba(0,0,0,0.5); }
-      #head-shorts { position: absolute; left: 132px; top: 22px; padding: 6px 18px 8px; border-radius: 10px; background: #d94436; color: #fff;
+      #head { position: absolute; left: 56px; top: 226px; width: 960px; height: 150px; z-index: 7; }
+      #head-logo { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%; box-shadow: 0 0 0 4px #f0c64f, 0 8px 18px rgba(0,0,0,0.5); }
+      #head-shorts { position: absolute; left: 172px; top: 42px; padding: 6px 18px 8px; border-radius: 10px; background: #d94436; color: #fff;
         font-family: "Cond HF", sans-serif; font-weight: 900; font-size: 44px; letter-spacing: 0.06em; box-shadow: 0 8px 16px rgba(0,0,0,0.4); }
-      #head-series { position: absolute; left: 330px; top: 22px; padding: 6px 20px 8px; border-radius: 10px; border: 2px solid #f0c64f;
+      #head-series { position: absolute; left: 370px; top: 42px; padding: 6px 20px 8px; border-radius: 10px; border: 2px solid #f0c64f;
         background: linear-gradient(160deg, #15408a, #0b2a63); color: #fff4d6; font-family: "Oswald HF", sans-serif; font-weight: 600;
         font-size: 38px; letter-spacing: 0.05em; box-shadow: 0 8px 16px rgba(0,0,0,0.4); white-space: nowrap; }
       #head-series b { color: #f0c64f; font-weight: 600; }
@@ -503,7 +525,6 @@ INDEX = """<!doctype html>
             <img id="footlast" class="clip" src="assets/img/foot-last.jpg" alt="" data-start="%VOICE%" data-duration="%OUTRO%" data-track-index="1" />
           </div>
         </div>
-        <img id="logo" src="assets/img/ksa-logo.png" alt="Karnataka Salafi Association logo" />
       </div>
       <div id="name">
         <div id="name-1">Abu Mussab Al Aqari</div><br />
@@ -518,6 +539,7 @@ INDEX = """<!doctype html>
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#head", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.1);
       tl.fromTo("#head-shorts", { scale: 1 }, { keyframes: [{ scale: 1.12, duration: 0.18 }, { scale: 1, duration: 0.3 }], immediateRender: false }, 0.7);
+      tl.to(["#photo", "#name"], { opacity: 0, y: 40, duration: 0.45, ease: "power2.in" }, %VOICE%);
 %CAM%
       window.__timelines["main"] = tl;
     </script>
