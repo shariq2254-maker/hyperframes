@@ -138,7 +138,7 @@ PARTS = [
         emph=["Safar", "memorize", "shaitan", "discipline", "determination", "seriously", "kids", "zikr"],
         beats=[
             [("get on the airline", G("The duʿā’ of travel", "DO YOU KNOW IT BY HEART?", "top", 58)), ("loudspeakers", Wc("Still waiting for the pilot?", None, "mid", 48))],
-            [("I know everything", S("MR. I KNOW EVERYTHING", "stamp", 62)), ("two languages", N("2–3 languages", None, "left", 50)),
+            [("I know everything", S("MR. I KNOW EVERYTHING", "stamp", 62)), ("two languages", N("2–3 languages", None, "lowleft", 50)),
              ("engineer", N("Engineer · Doctor", None, "right", 48))],
             [("simple zikr", Wc("…but one simple dhikr?", None, "top", 56)), ("from the shaitan", G("That's from Shayṭān", None, "low", 60))],
             [("a line and a half", BIG("1½", "LINES · THAT'S ALL", "left")), ("discipline", G("Discipline", None, "right", 58)),
