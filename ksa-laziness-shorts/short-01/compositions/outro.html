@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Anek Kannada"; font-weight: 800; src: url("assets/fonts/anek-kannada-kn.woff2") format("woff2"); unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+    @font-face { font-family: "Anek Kannada"; font-weight: 800; src: url("assets/fonts/anek-kannada-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Archivo"; font-weight: 100 900; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; }
+    #outro-bg { position: absolute; inset: 0; background: radial-gradient(120% 60% at 50% 42%, #2a2a2e 0%, #1b1b1e 55%, #121214 100%); }
+    #outro-logo { position: absolute; left: 222px; top: 190px; width: 636px; height: 240px; }
+    #outro-share { position: absolute; left: 0; top: 460px; width: 1080px; display: flex; justify-content: center; }
+    #outro-share-p { background: #f5d21b; padding: 18px 44px 14px; clip-path: polygon(0.0% 5.8%,5.6% 3.9%,11.1% 5.8%,16.7% 1.5%,22.2% 4.2%,27.8% 3.3%,33.3% 2.8%,38.9% 1.8%,44.4% 1.9%,50.0% 0.7%,55.6% 2.6%,61.1% 2.2%,66.7% 5.8%,72.2% 1.0%,77.8% 6.0%,83.3% 3.4%,88.9% 3.5%,94.4% 0.9%,100.0% 1.4%,100.0% 95.3%,94.4% 95.9%,88.9% 98.8%,83.3% 99.3%,77.8% 94.2%,72.2% 96.8%,66.7% 98.0%,61.1% 98.3%,55.6% 98.1%,50.0% 95.0%,44.4% 98.8%,38.9% 96.2%,33.3% 95.4%,27.8% 99.4%,22.2% 95.4%,16.7% 97.4%,11.1% 97.2%,5.6% 99.1%,0.0% 97.2%); transform: rotate(-1.5deg); text-align: center; }
+    #outro-share-kn { font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 60px; line-height: 1.1; color: #141210; white-space: nowrap; }
+    #outro-share-en { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 28px; letter-spacing: .06em; color: #141210; }
+    #outro-ig { position: absolute; left: 130px; top: 670px; width: 380px; background: #f4efe2; padding: 18px; transform: rotate(-2deg); box-shadow: 0 10px 0 rgba(0,0,0,.35); text-align: center; }
+    #outro-ig img { width: 344px; height: 344px; display: block; }
+    #outro-apps { position: absolute; left: 570px; top: 670px; width: 380px; background: #f4efe2; padding: 18px; transform: rotate(2deg); box-shadow: 0 10px 0 rgba(0,0,0,.35); text-align: center; }
+    #outro-apps .qr { width: 220px; height: 220px; display: block; margin: 0 auto 10px; }
+    #outro-apps .tile { width: 168px; height: auto; display: inline-block; margin: 0 2px; vertical-align: middle; }
+    #outro-socials { position: absolute; left: 40px; top: 1150px; width: 1000px; height: 86px; mix-blend-mode: screen; }
+    .o-cap { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 24px; letter-spacing: .05em; color: #141210; margin-top: 12px; }
+    .o-kn { font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 30px; color: #141210; margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="outro-bg"></div>
+    <img id="outro-logo" class="clip" data-start="0" data-duration="6.0" data-track-index="0" src="assets/ksa-logo-combined.png" alt="Karnataka Salafi Association Riyadh Unit and KSA Youth logo" />
+    <div id="outro-share" class="clip" data-start="0" data-duration="6.0" data-track-index="1"><div id="outro-share-p"><div id="outro-share-kn">ಈ ಸಂದೇಶವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</div><div id="outro-share-en">SHARE THIS REMINDER</div></div></div>
+    <div id="outro-ig" class="clip" data-start="0" data-duration="6.0" data-track-index="2"><img src="assets/ig-qr.png" alt="Instagram QR code: @ALNOORMEDIAKSA" /><div class="o-cap">FOLLOW ON INSTAGRAM</div><div class="o-kn">ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</div></div>
+    <div id="outro-apps" class="clip" data-start="0" data-duration="6.0" data-track-index="3"><img class="qr" src="assets/app-qr.png" alt="QR code to download the Quran in Kannada and Hisnul Muslim apps" /><img class="tile" src="assets/app-quran.png" alt="Quran in Kannada app" /><img class="tile" src="assets/app-hisnul.png" alt="Hisnul Muslim app" /><div class="o-cap">FREE QUR'AN &amp; DUA APPS</div><div class="o-kn">ಉಚಿತ ಡೌನ್‌ಲೋಡ್</div></div>
+    <img id="outro-socials" class="clip" data-start="0" data-duration="6.0" data-track-index="4" src="assets/socials.png" alt="YouTube and Instagram: ALNOORMEDIAKSA. Facebook: KSA Riyadh Unit" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#outro-socials", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.5);
+    tl.fromTo("#outro-bg", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0);
+    tl.fromTo("#outro-logo", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#outro-share-p", { scale: 1.15, rotation: -5, opacity: 0 }, { scale: 1, rotation: -1.5, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 0.5);
+    tl.fromTo("#outro-ig", { y: 80, opacity: 0, rotation: -6 }, { y: 0, opacity: 1, rotation: -2, duration: 0.5, ease: "back.out(1.6)" }, 0.9);
+    tl.fromTo("#outro-apps", { y: 80, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: 2, duration: 0.5, ease: "back.out(1.6)" }, 1.1);
+    tl.fromTo("#outro-share-p", { scale: 1 }, { scale: 1.04, duration: 0.3, ease: "power2.inOut", yoyo: true, repeat: 1, immediateRender: false }, 3.2);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>
