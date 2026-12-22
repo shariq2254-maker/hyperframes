@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Builds a HyperFrames project that shows animated visuals BEHIND a speaker, timed to their words.
 //
-//   node build.mjs --video talk.mp4 --cues cues.json --out my-project [--cutout cutout.webm]
+//   node build.mjs --video talk.mp4 --cues cues.json --out my-project [--tall] [--cutout cutout.webm]
 //
 // Without --cutout it makes one with `hyperframes remove-background` (slow on a CPU).
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { visuals } from "./visuals.mjs";
+import { writeSound } from "./sound.mjs";
+import { defs, visuals } from "./visuals.mjs";
 
 const { values: args } = parseArgs({
   options: {
@@ -16,6 +17,7 @@ const { values: args } = parseArgs({
     cues: { type: "string" },
     out: { type: "string" },
     cutout: { type: "string" },
+    tall: { type: "boolean", default: false },
   },
 });
 const fail = (message) => {
@@ -77,9 +79,11 @@ const [width, height] = run("ffprobe", [
   .split(",")
   .map(Number);
 
+const plan = JSON.parse(readFileSync(args.cues, "utf8"));
+
 // The matte model punches holes in the speaker where a microphone crosses the face. Fill the
 // gaps that are both enclosed by the speaker and small, from the source picture.
-const fillHoles = (from, to) => {
+const fillHoles = (from, to, mono) => {
   const times = (name) => `${name},`.repeat(8);
   run("ffmpeg", [
     ...["-v", "error", "-y", "-i", source, "-c:v", "libvpx-vp9", "-i", from, "-filter_complex"],
@@ -87,7 +91,7 @@ const fillHoles = (from, to) => {
      [a]scale=296:180,${times("dilation")}${times("erosion")}scale=${width}:${height},format=gray[closed];
      [b]pad=iw+4:ih+4:2:2:black,lut=y='if(gt(val,235),255,0)',floodfill=x=0:y=0:s0=0:d0=255,negate,crop=iw-4:ih-4:2:2,dilation,dilation,format=gray[holes];
      [closed][holes]blend=all_mode=darken[fill];[keep][fill]blend=all_mode=lighten[alpha];
-     [0:v][alpha]alphamerge,format=yuva420p[out]`,
+     [0:v]hue=s=0:enable='${mono.map(([a, z]) => `between(t,${a},${z})`).join("+") || 0}'[grey];[grey][alpha]alphamerge,format=yuva420p[out]`,
     ...["-map", "[out]", "-an", "-c:v", "libvpx-vp9", "-crf", "20", "-b:v", "0", "-row-mt", "1"],
     ...["-deadline", "realtime", "-cpu-used", "6", "-g", "30", "-auto-alt-ref", "0", to],
   ]);
@@ -99,7 +103,7 @@ if (args.cutout || !existsSync(cutout)) {
   if (args.cutout) copyFileSync(args.cutout, raw);
   else if (!existsSync(raw))
     run("npx", ["-y", "hyperframes", "remove-background", source, "-o", raw], { stdio: "inherit" });
-  fillHoles(raw, cutout);
+  fillHoles(raw, cutout, plan.greyscale ?? []);
 }
 
 const gsap = join(assets, "gsap.min.js");
@@ -115,7 +119,20 @@ if (!existsSync(gsap)) {
   ]);
 }
 
-const cues = JSON.parse(readFileSync(args.cues, "utf8"));
+// Output frame: 1080x1920 for --tall, else the source's own shape at 1080 lines.
+const tall = args.tall;
+const H = tall ? 1920 : 1080;
+const W = tall ? 1080 : Math.round((1080 * width) / height / 2) * 2;
+// The footage is laid out at full frame height, then scaled and panned per shot.
+const footageW = (H * width) / height;
+
+const cues = Array.isArray(plan) ? plan : plan.cues;
+const shots = (Array.isArray(plan) ? null : plan.shots) ?? [{ at: 0 }];
+const horizon = tall ? 0.43 : 0.5;
+const fixed = (n) => Number(n.toFixed(2));
+const roads = cues.filter((c) => c.visual === "road");
+const sounds = [];
+
 const built = cues.map((cue, i) => {
   const make = visuals[cue.visual];
   if (!make)
@@ -131,26 +148,106 @@ const built = cues.map((cue, i) => {
     cue.asset = `assets/${name}`;
   }
   const id = `cue-${i + 1}`;
-  const length = Math.round((cue.end - cue.start) * 100) / 100;
-  const { html, js, full = false } = make(cue, `#${id}`, cue.start, length);
+  const { start, end } = cue;
+  const length = fixed(end - start);
+  const made = make(cue, `#${id}`, start, length);
+  const { html, js, full = false, light } = made;
+  if (made.sound) sounds.push({ name: made.sound, start, duration: length });
   // x, y: centre of the visual as a share of the frame; size: its height as a share of the frame.
-  const { x = 0.16, y = 0.55, size = 0.8 } = cue;
-  const h = size * height;
-  const w =
-    cue.visual === "image"
-      ? h
-      : h * (/viewBox="0 0 (\d+) (\d+)"/.exec(html) ?? [0, 1, 1]).slice(1).reduce((a, b) => a / b);
+  const place = tall
+    ? { x: 0.47, y: 0.27, size: 0.3, ...cue.tall }
+    : { x: 0.16, y: 0.55, size: 0.8, ...cue };
+  const [cx, cy] = [place.x * W, place.y * H];
+  const h = place.size * H;
+  const ratio = (/viewBox="0 0 (\d+) (\d+)"/.exec(html) ?? [0, 1, 1]).slice(1);
+  const w = (h * ratio[0]) / ratio[1];
   const box = full
-    ? `left:0;top:0;width:${width}px;height:${height}px;z-index:2`
-    : `left:${(x * width - w / 2).toFixed(1)}px;top:${(y * height - h / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;z-index:3`;
-  js.push(
-    `tl.to("#${id} .fade",{opacity:0,duration:.25,ease:"power1.in"},${(cue.end - 0.27).toFixed(2)});`,
-  );
+    ? `left:0;top:0;width:${W}px;height:${H}px;z-index:2`
+    : `left:${fixed(cx - w / 2)}px;top:${fixed(cy - h / 2)}px;width:${fixed(w)}px;height:${fixed(h)}px;z-index:3`;
+
+  const fade = () =>
+    js.push(
+      `tl.to("#${id} .fade",{opacity:0,duration:.25,ease:"power1.in"},${fixed(end - 0.27)});`,
+    );
+  if (full || made.still) fade();
+  else if (roads.some((r) => r.start <= start && r.end >= end)) {
+    // On the road: come in from the vanishing point, creep closer, then pass the camera.
+    const [dx, dy] = [cx - W / 2, cy - horizon * H];
+    js.push(
+      `tl.fromTo("#${id} .fade",{x:${fixed(-dx)},y:${fixed(-dy)},scale:.02},{x:0,y:0,scale:1,duration:.7,ease:"power4.out"},${start});`,
+      `tl.to("#${id} .fade",{scale:1.07,duration:${fixed(Math.max(0.1, length - 1.05))},ease:"none"},${fixed(start + 0.7)});`,
+      `tl.to("#${id} .fade",{x:${fixed(dx * 1.6)},y:${fixed(dy * 1.6)},scale:2.4,duration:.33,ease:"power3.in"},${fixed(end - 0.34)});`,
+      `tl.to("#${id} .fade",{opacity:0,duration:.12},${fixed(end - 0.13)});`,
+    );
+  } else {
+    js.push(
+      `tl.fromTo("#${id} .fade",{y:${fixed(H - cy + h * 0.6)},rotationY:-70},{y:0,rotationY:0,duration:.75,ease:"back.out(1.2)"},${start});`,
+      `tl.to("#${id} .fade",{rotationY:9,scale:1.04,duration:${fixed(Math.max(0.1, length - 1.05))},ease:"sine.inOut"},${fixed(start + 0.75)});`,
+    );
+    js.push(
+      `tl.to("#${id} .fade",{y:${fixed(H - cy + h * 0.6)},duration:.28,ease:"power3.in"},${fixed(end - 0.3)});`,
+    );
+  }
+
+  // The visual lights the speaker from its side, blended so black stays black.
+  let spill = "";
+  if (light) {
+    const tone = (color) =>
+      `radial-gradient(circle at ${fixed(cx)}px ${fixed(cy)}px, ${color}, ${color}55 ${fixed(H * 0.42)}px, transparent ${fixed(H * 0.72)}px)`;
+    const tones = [[start, light], ...(made.lights ?? [])];
+    spill = tones
+      .map(
+        ([, color], n) =>
+          `<div id="${id}-spill-${n}" class="spill" style="background:${tone(color)}"></div>`,
+      )
+      .join("");
+    tones.forEach(([at], n) => {
+      const until = tones[n + 1]?.[0] ?? end - 0.27;
+      js.push(
+        `tl.fromTo("#${id}-spill-${n}",{opacity:0},{opacity:.42,duration:${n ? 0.06 : 0.35},ease:"none",immediateRender:true},${fixed(at + (n ? 0 : 0.2))});`,
+        `tl.to("#${id}-spill-${n}",{opacity:0,duration:${tones[n + 1] ? 0.06 : 0.25},ease:"none"},${fixed(until)});`,
+      );
+    });
+  }
   return {
-    html: `<div id="${id}" class="clip visual" data-start="${cue.start}" data-duration="${length}" data-track-index="${full ? 1 : 2}" data-track-kind="graphics" data-layout-allow-overflow data-layout-allow-overlap style="${box}"><div class="fade"><div class="art">${html}</div></div></div>`,
+    html: `<div id="${id}" class="clip visual" data-start="${start}" data-duration="${length}" data-track-index="${full ? 1 : 2}" data-track-kind="graphics" data-layout-allow-overflow data-layout-allow-overlap style="${box}"><div class="fade"><div class="art">${html}</div></div></div>`,
+    spill,
     js: js.join("\n"),
   };
 });
+
+// Shots: where the speaker is (focus, a share of the source width) and how large the footage
+// sits in a tall frame (scale, 1 = full height). Every shot also pushes in slowly.
+const camera = shots.map((shot, i) => {
+  const until = shots[i + 1]?.at ?? duration;
+  const { focus = 0.5 } = shot;
+  const scale = tall ? (shot.scale ?? 0.56) : 1;
+  const [w, h] = [footageW * scale, H * scale];
+  // Side shots may pan past the edge of the footage: a dark stage runs on into black.
+  const x = tall ? W / 2 - focus * w : 0;
+  const push = shot.push ?? 1.05;
+  return [
+    `tl.set(".pan",{x:${fixed(x)},y:${fixed(H - h)},scale:${scale}},${shot.at});`,
+    `tl.fromTo("#camera",{scale:${push > 1 ? 1 : 2 - push}},{scale:${Math.max(1, push)},duration:${fixed(until - shot.at)},ease:"none",immediateRender:${i === 0}},${shot.at});`,
+  ].join("\n");
+});
+
+// Wear for the metal: three sizes of smooth noise, baked once because live SVG noise is too slow.
+run("ffmpeg", [
+  ...["-v", "error", "-y"],
+  ...[7, 19, 53].flatMap((n, i) => [
+    "-f",
+    "lavfi",
+    "-i",
+    `color=gray:s=${n}x${Math.round(n * 1.5)},format=gray,geq=lum='255*random(${i + 1})'`,
+  ]),
+  "-filter_complex",
+  `[0]scale=400:600:flags=bicubic[a];[1]scale=400:600:flags=bicubic[b];[2]scale=400:600:flags=bicubic[c];[a][b]blend=all_expr='A*.55+B*.45'[d];[d][c]blend=all_expr='A*.75+B*.25',lut=y='clip((val-105)*1.9,0,200)'[m];color=0x1c1204:s=400x600[k];[k][m]alphamerge,format=rgba`,
+  ...["-frames:v", "1", join(assets, "worn.png")],
+]);
+
+writeSound(join(assets, "sfx.wav"), duration, sounds);
+copyFileSync(join(import.meta.dirname, "road.js"), join(assets, "road.js"));
 
 const timing = `data-start="0" data-media-start="0" data-duration="${duration}"`;
 writeFileSync(
@@ -159,29 +256,41 @@ writeFileSync(
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=${width}, height=${height}">
+<meta name="viewport" content="width=${W}, height=${H}">
 <title>Word visuals</title>
 <script src="assets/gsap.min.js"></script>
+<script>window.WV = { width: ${W}, height: ${H}, horizon: ${horizon} };</script>
+<script src="assets/road.js"></script>
 <style>
 html, body { margin: 0; background: #000; }
-#root { position: relative; width: ${width}px; height: ${height}px; overflow: hidden; background: #000; }
-#root video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#source { z-index: 1; }
-#cutout { z-index: 5; }
-.visual { position: absolute; }
+#root { position: relative; width: ${W}px; height: ${H}px; overflow: hidden; background: #000; }
+#camera { position: absolute; inset: 0; background: #000; transform-origin: 50% ${tall ? 62 : 45}%; isolation: isolate; }
+.pan { position: absolute; left: 0; top: 0; width: ${fixed(footageW)}px; height: ${H}px; transform-origin: 0 0; }
+.pan.back { z-index: 1;${tall ? " -webkit-mask-image: linear-gradient(transparent, #000 9%), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(transparent, #000 9%), linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect;" : ""} }
+.pan.front { z-index: 5; }
+.pan video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visual { position: absolute; perspective: 1400px; }
 .fade, .art { width: 100%; height: 100%; }
 .visual text { font-family: Oswald; font-weight: 700; letter-spacing: 1px; }
+.spill { position: absolute; inset: 0; z-index: 6; opacity: 0; mix-blend-mode: overlay; }
+#vignette { position: absolute; inset: 0; z-index: 7; background: radial-gradient(ellipse at 50% 45%, transparent 55%, #000a 110%); }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="${duration}" data-width="${width}" data-height="${height}" data-fps="30">
-<svg width="0" height="0" style="position:absolute"><defs><filter id="wv-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter></defs></svg>
-<video id="source" class="clip" src="assets/source.mp4" ${timing} data-track-index="0" ${hasAudio ? 'data-has-audio="true"' : "muted"} playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="${duration}" data-width="${W}" data-height="${H}" data-fps="30">
+<svg width="0" height="0" style="position:absolute"><defs>${defs}</defs></svg>
+<div id="camera" data-layout-allow-overflow>
+<div class="pan back" data-layout-allow-overflow><video id="source" class="clip" src="assets/source.mp4" ${timing} data-track-index="0" ${hasAudio ? 'data-has-audio="true"' : "muted"} playsinline></video></div>
 ${built.map((b) => b.html).join("\n")}
-<video id="cutout" class="clip" src="assets/cutout.webm" ${timing} data-track-index="3" data-layout-allow-occlusion muted playsinline></video>
+<div class="pan front" data-layout-allow-overflow><video id="cutout" class="clip" src="assets/cutout.webm" ${timing} data-track-index="3" data-layout-allow-occlusion muted playsinline></video></div>
+${built.map((b) => b.spill).join("\n")}
+</div>
+<div id="vignette"></div>
+<audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="${duration}" data-track-index="4" data-volume="${plan.effects ?? 0.7}"></audio>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
+${camera.join("\n")}
 ${built.map((b) => b.js).join("\n")}
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
@@ -190,4 +299,4 @@ window.__timelines["main"] = tl;
 </html>
 `,
 );
-console.log(`Built ${out}: ${built.length} visuals, ${width}x${height}, ${duration}s`);
+console.log(`Built ${out}: ${built.length} visuals, ${W}x${H}, ${duration}s`);
