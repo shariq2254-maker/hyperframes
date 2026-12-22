@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="kn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anek Kannada"; font-weight: 800; src: url("assets/fonts/anek-kannada-kn.woff2") format("woff2"); unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+      @font-face { font-family: "Anek Kannada"; font-weight: 800; src: url("assets/fonts/anek-kannada-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Archivo"; font-weight: 100 900; src: url("assets/fonts/archivo-latin.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #dae3ef; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background: radial-gradient(120% 70% at 50% 0%, #eff3f9 0%, #dae3ef 55%, #c3d1e3 100%); }
+      #pattern { position: absolute; inset: 0; background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d8a840' stroke-opacity='.16' stroke-width='2'%3E%3Crect x='38' y='38' width='44' height='44'/%3E%3Crect x='38' y='38' width='44' height='44' transform='rotate(45 60 60)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 120px 120px; }
+      #series { position: absolute; left: 0; top: 74px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 16px; }
+      #series .kn { font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 34px; color: #fff; background: #1b2f5b; padding: 10px 22px 6px; border-radius: 40px; }
+      #series .dot { width: 10px; height: 10px; border-radius: 50%; background: #d8a840; }
+      #series .lat { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: .12em; color: #1b2f5b; }
+      .beat { position: absolute; left: 80px; top: 150px; width: 920px; height: 840px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .ico { width: 136px; height: 136px; border-radius: 50%; background: #1b2f5b; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 24px rgba(27,47,91,.28); margin-bottom: 26px; }
+      .lead { font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 62px; line-height: 1.2; color: #1c2333; max-width: 900px; }
+      .tail { margin-top: 4px; }
+      .kw { font-family: "Anek Kannada", sans-serif; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; max-width: 920px; margin-top: 6px; }
+      .bar { width: 170px; height: 10px; border-radius: 6px; background: #d8a840; margin: 26px 0 22px; }
+      .en { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.25; color: #46506a; max-width: 880px; }
+      #vidbox { position: absolute; left: 13px; top: 1022px; width: 1054px; height: 598px;
+        border-radius: 30px; background: linear-gradient(135deg, #d8a840, #875e0f); padding: 7px; box-shadow: 0 18px 40px rgba(80,55,20,.28); }
+      #speaker { position: absolute; left: 20px; top: 1029px; width: 1040px; height: 584px; border-radius: 24px; object-fit: cover; }
+      #card { position: absolute; left: 30px; top: 1648px; width: 1020px; height: 220px; }
+      #logo { position: absolute; left: 0; top: 0; width: 370px; height: 140px; }
+      #info { position: absolute; left: 390px; top: 2px; width: 630px; }
+      #name { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 34px; color: #121f3d; white-space: nowrap; }
+      #prog { height: 5px; background: rgba(168,117,18,.22); border-radius: 3px; margin: 10px 0 12px; overflow: hidden; }
+      #prog i { display: block; height: 100%; width: 100%; background: #a87512; transform-origin: left center; }
+      #row { display: flex; align-items: center; justify-content: space-between; }
+      #brand { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 30px; color: #875e0f; white-space: nowrap; }
+      #brand em { font-style: normal; color: #1b2f5b; }
+      #follow { position: relative; width: 188px; height: 58px; flex: none; border-radius: 34px; background: #121f3d; color: #fff;
+        font-family: "Archivo", sans-serif; font-weight: 800; font-size: 28px; }
+      #follow span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      #socials { position: absolute; left: 0; top: 162px; width: 1020px; display: flex; justify-content: center; gap: 56px; }
+      .soc { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+      .soc b { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 28px; color: #1c2333; letter-spacing: .01em; margin-left: 4px; }
+      #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+        background: radial-gradient(120% 70% at 50% 0%, #eff3f9 0%, #dae3ef 55%, #c3d1e3 100%); }
+      #end .pat { position: absolute; inset: 0; background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d8a840' stroke-opacity='.16' stroke-width='2'%3E%3Crect x='38' y='38' width='44' height='44'/%3E%3Crect x='38' y='38' width='44' height='44' transform='rotate(45 60 60)'/%3E%3C/g%3E%3C/svg%3E"); background-size: 120px 120px; }
+      #end > *:not(.pat) { position: relative; }
+      #end-logo { width: 640px; height: 242px; }
+      #end-kn { font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 60px; color: #1b2f5b; margin-top: 40px; }
+      #end-en { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 40px; color: #875e0f; margin-top: 6px; }
+      #end-pill { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 30px; color: #fff; background: #121f3d; border-radius: 40px; padding: 14px 34px; margin: 34px 0 30px; }
+      #end-qr { width: 440px; height: 438px; border-radius: 28px; background: #fff; padding: 18px; box-shadow: 0 16px 36px rgba(80,55,20,.22); }
+      #end-qr img { width: 100%; height: 100%; }
+      #end-soc { display: flex; gap: 30px; margin-top: 40px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.8" data-width="1080" data-height="1920">
+      <div id="pattern"></div>
+      <div id="series" class="clip" data-start="0" data-duration="42.8" data-track-index="5" data-layout-allow-safe-zone><span class="kn">ಸೋಮಾರಿತನ ಸರಣಿ · ಭಾಗ 7</span><span class="dot"></span><span class="lat">LAZINESS SERIES · PART 7</span></div>
+      
+      <div class="beat clip" id="b0" data-start="0.0" data-duration="2.8" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b0-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></div>
+        <div class="lead" id="b0-lead">ತಡರಾತ್ರಿ,</div>
+        <div class="kw" id="b0-kw" style="font-size:108px;color:#1b2f5b">ತಪ್ಪಿದ ಫಜ್ರ್</div>
+        
+        <div class="bar" id="b0-bar"></div>
+        <div class="en" id="b0-en">Late nights, missed Fajr</div>
+      </div>
+      <div class="beat clip" id="b1" data-start="2.8" data-duration="1.5" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b1-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
+        <div class="lead" id="b1-lead">ದಿನಕ್ಕೆ</div>
+        <div class="kw" id="b1-kw" style="font-size:132px;color:#a87512">ಐದು ಬಾರಿ</div>
+        <div class="lead tail" id="b1-tail">ನಮಾಝ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತೇವೆ</div>
+        <div class="bar" id="b1-bar"></div>
+        <div class="en" id="b1-en">We try to pray five times a day.</div>
+      </div>
+      <div class="beat clip" id="b2" data-start="4.3" data-duration="5.0" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b2-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></div>
+        <div class="lead" id="b2-lead">ಮೊದಲನೆಯದು</div>
+        <div class="kw" id="b2-kw" style="font-size:160px;color:#1b2f5b">ಸುಬಹ್</div>
+        <div class="lead tail" id="b2-tail">, ಅಂದರೆ ಫಜ್ರ್</div>
+        <div class="bar" id="b2-bar"></div>
+        <div class="en" id="b2-en">The first one is Subh, that is, Fajr.</div>
+      </div>
+      <div class="beat clip" id="b3" data-start="9.3" data-duration="5.0" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b3-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8"/><circle cx="12" cy="17.2" r=".6" fill="#fff"/></svg></div>
+        <div class="lead" id="b3-lead">ಫಜ್ರ್ ಸಮಯ</div>
+        <div class="kw" id="b3-kw" style="font-size:132px;color:#a87512">ಯಾವುದು?</div>
+        
+        <div class="bar" id="b3-bar"></div>
+        <div class="en" id="b3-en">What time is Fajr?</div>
+      </div>
+      <div class="beat clip" id="b4" data-start="14.3" data-duration="4.0" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b4-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8"/><circle cx="12" cy="17.2" r=".6" fill="#fff"/></svg></div>
+        <div class="lead" id="b4-lead">ನೀವು ಎಂಟು ಗಂಟೆವರೆಗೆ ಕೆಲಸ ಮಾಡುತ್ತೀರಾ?</div>
+        <div class="kw" id="b4-kw" style="font-size:160px;color:#1b2f5b">ಇಲ್ಲ</div>
+        
+        <div class="bar" id="b4-bar"></div>
+        <div class="en" id="b4-en">Do you work till eight? No.</div>
+      </div>
+      <div class="beat clip" id="b5" data-start="18.3" data-duration="4.0" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b5-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8"/><circle cx="12" cy="17.2" r=".6" fill="#fff"/></svg></div>
+        <div class="lead" id="b5-lead">ಹನ್ನೆರಡರವರೆಗೆ?</div>
+        <div class="kw" id="b5-kw" style="font-size:160px;color:#a87512">ಇಲ್ಲ</div>
+        
+        <div class="bar" id="b5-bar"></div>
+        <div class="en" id="b5-en">Till twelve? No.</div>
+      </div>
+      <div class="beat clip" id="b6" data-start="22.3" data-duration="8.0" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b6-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></div>
+        <div class="lead" id="b6-lead">ನಾವು</div>
+        <div class="kw" id="b6-kw" style="font-size:160px;color:#1b2f5b">ರಾತ್ರಿ</div>
+        <div class="lead tail" id="b6-tail">ತಡವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತೇವೆ</div>
+        <div class="bar" id="b6-bar"></div>
+        <div class="en" id="b6-en">We work till late at night.</div>
+      </div>
+      <div class="beat clip" id="b7" data-start="30.3" data-duration="4.0" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b7-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></div>
+        
+        <div class="kw" id="b7-kw" style="font-size:160px;color:#a87512">ಸುಬಹ್</div>
+        <div class="lead tail" id="b7-tail">ಬಾಂಗ್ ಕೊಟ್ಟಾಗ ತುಂಬಾ ಕಷ್ಟ</div>
+        <div class="bar" id="b7-bar"></div>
+        <div class="en" id="b7-en">When the Fajr adhan is called, it&#x27;s very hard for us.</div>
+      </div>
+      <div class="beat clip" id="b8" data-start="34.3" data-duration="8.5" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b8-ico"><svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></div>
+        <div class="lead" id="b8-lead">ಆಗ</div>
+        <div class="kw" id="b8-kw" style="font-size:160px;color:#1b2f5b">ಫಜ್ರ್</div>
+        <div class="lead tail" id="b8-tail">ನಮಾಝ್ ನಮಗೆ ಸರಿಯಾದ ಸಮಯ ಅಲ್ಲ ಎನಿಸುತ್ತದೆ</div>
+        <div class="bar" id="b8-bar"></div>
+        <div class="en" id="b8-en">At that time, Fajr just doesn&#x27;t feel like the right time for us.</div>
+      </div>
+      <div id="vidbox"></div>
+      <video id="speaker" class="clip" src="assets/speaker.mp4" data-start="0" data-duration="42.8" data-track-index="0" data-has-audio="true" playsinline></video>
+      <div id="card" class="clip" data-start="0" data-duration="42.8" data-track-index="3" data-layout-allow-safe-zone>
+        <img id="logo" src="assets/ksa-logo-dark.png" alt="KSA Riyadh and KSA Youth" />
+        <div id="info">
+          <div id="name">Ustadh Hisham Al-Hikami</div>
+          <div id="prog"><i id="prog-fill"></i></div>
+          <div id="row">
+            <div id="brand">KSA <em>Youth</em> · Alnoor Media</div>
+            <div id="follow"><span id="f1">+ Follow</span><span id="f2" style="opacity:0">Following ✓</span></div>
+          </div>
+        </div>
+        <div id="socials"><span class="soc"><svg viewBox="0 0 24 24" width="30" height="30"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#c13584" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#c13584"/></svg><b>ALNOORMEDIAKSA</b></span><span class="soc"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="10.5" fill="#1877f2"/><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.1 1.2-1.1h1.2V6a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.6H9v2.4h1.9v6z" fill="#fff"/></svg><b>KSA RIYADH UNIT</b></span></div>
+      </div>
+      <div id="end" class="clip" data-start="42.8" data-duration="6.0" data-track-index="4" data-layout-allow-safe-zone>
+        <div class="pat"></div>
+        <img id="end-logo" src="assets/ksa-logo-dark.png" alt="KSA Riyadh and KSA Youth" />
+        <div id="end-kn">ಈ ಸಂದೇಶವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</div>
+        <div id="end-en">Follow KSA Youth · Alnoor Media</div>
+        <div id="end-pill">Scan to follow us</div>
+        <div id="end-qr"><img src="assets/ig-qr.png" alt="Instagram QR ALNOORMEDIAKSA" /></div>
+        <div id="end-soc"><span class="soc"><svg viewBox="0 0 24 24" width="30" height="30"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#e62117"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#c13584" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="#c13584"/></svg><b>ALNOORMEDIAKSA</b></span><span class="soc"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="10.5" fill="#1877f2"/><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.1 1.2-1.1h1.2V6a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.6H9v2.4h1.9v6z" fill="#fff"/></svg><b>KSA RIYADH UNIT</b></span></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#vidbox, #speaker", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo("#card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);
+      tl.fromTo("#series", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: 42.8, ease: "none" }, 0);
+      tl.to("#follow", { scale: 0.9, duration: 0.12, ease: "power2.in" }, 23.54);
+      tl.to("#follow", { scale: 1, backgroundColor: "#a87512", duration: 0.3, ease: "back.out(2.5)" }, 23.66);
+      tl.to("#f1", { opacity: 0, duration: 0.15 }, 23.64);
+      tl.to("#f2", { opacity: 1, duration: 0.2 }, 23.69);
+      tl.fromTo("#b0-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 0.0);
+      tl.fromTo("#b0-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 0.080);
+      tl.fromTo("#b0-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 0.160);
+      
+      tl.fromTo("#b0-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 0.300);
+      tl.fromTo("#b0-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.420);
+      tl.to("#b0 > *", { opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }, 2.56);
+      tl.fromTo("#b1-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 2.8);
+      tl.fromTo("#b1-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 2.880);
+      tl.fromTo("#b1-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 2.960);
+      tl.fromTo("#b1-tail", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 3.100);
+      tl.fromTo("#b1-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 3.100);
+      tl.fromTo("#b1-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 3.220);
+      tl.to("#b1 > *", { opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }, 4.06);
+      tl.fromTo("#b2-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 4.3);
+      tl.fromTo("#b2-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 4.380);
+      tl.fromTo("#b2-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 4.460);
+      tl.fromTo("#b2-tail", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 4.600);
+      tl.fromTo("#b2-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 4.600);
+      tl.fromTo("#b2-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 4.720);
+      tl.to("#b2 > *", { opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }, 9.06);
+      tl.fromTo("#b3-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 9.3);
+      tl.fromTo("#b3-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 9.380);
+      tl.fromTo("#b3-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 9.460);
+      
+      tl.fromTo("#b3-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 9.600);
+      tl.fromTo("#b3-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 9.720);
+      tl.to("#b3 > *", { opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }, 14.06);
+      tl.fromTo("#b4-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 14.3);
+      tl.fromTo("#b4-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 14.380);
+      tl.fromTo("#b4-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 14.460);
+      
+      tl.fromTo("#b4-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 14.600);
+      tl.fromTo("#b4-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 14.720);
+      tl.to("#b4 > *", { opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }, 18.06);
+      tl.fromTo("#b5-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 18.3);
+      tl.fromTo("#b5-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 18.380);
+      tl.fromTo("#b5-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 18.460);
+      
+      tl.fromTo("#b5-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 18.600);
+      tl.fromTo("#b5-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 18.720);
+      tl.to("#b5 > *", { opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }, 22.06);
+      tl.fromTo("#b6-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 22.3);
+      tl.fromTo("#b6-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 22.380);
+      tl.fromTo("#b6-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 22.460);
+      tl.fromTo("#b6-tail", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 22.600);
+      tl.fromTo("#b6-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 22.600);
+      tl.fromTo("#b6-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 22.720);
+      tl.to("#b6 > *", { opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }, 30.06);
+      tl.fromTo("#b7-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 30.3);
+      
+      tl.fromTo("#b7-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 30.460);
+      tl.fromTo("#b7-tail", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 30.600);
+      tl.fromTo("#b7-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 30.600);
+      tl.fromTo("#b7-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 30.720);
+      tl.to("#b7 > *", { opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }, 34.06);
+      tl.fromTo("#b8-ico", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, 34.3);
+      tl.fromTo("#b8-lead", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }, 34.380);
+      tl.fromTo("#b8-kw", { y: 46, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }, 34.460);
+      tl.fromTo("#b8-tail", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 34.600);
+      tl.fromTo("#b8-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 34.600);
+      tl.fromTo("#b8-en", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 34.720);
+      tl.fromTo("#end-logo", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 42.850);
+      tl.fromTo("#end-kn", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 43.050);
+      tl.fromTo("#end-en", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 43.200);
+      tl.fromTo("#end-pill", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 43.400);
+      tl.fromTo("#end-qr", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 43.600);
+      tl.fromTo("#end-soc", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 43.900);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -110,6 +110,9 @@ def split_kn(kn):
         return "", kn, ""
     lead = kn[:m.start()].strip()
     tail = re.sub(r"\*\*", "", kn[m.end():]).strip()
+    tail = tail.lstrip(" ,.;:—-…")
+    if not re.search(r"[\u0C80-\u0CFF0-9A-Za-z]", tail):
+        tail = ""
     return lead, m.group(1).strip(), tail
 
 def kw_size(word):
@@ -289,6 +292,30 @@ index = f"""<!doctype html>
   </body>
 </html>
 """
+
+# ---- colour theme: one per part ---------------------------------------------
+# keys: bg1 bg2 bg3 primary primaryDark accent accentDark bar text en
+THEMES = [
+    ("Cream & Teal",     "#fbf3e3", "#f3e4c8", "#ead5b0", "#2c6b68", "#1f4e4c", "#a67c2e", "#8a6521", "#b8945a", "#3b3227", "#6a5737"),
+    ("Mint & Copper",    "#f2f9f3", "#dcefe1", "#c6e3cd", "#1e6b45", "#144d31", "#a85a1c", "#8a4914", "#cf8a42", "#24332a", "#4f5f52"),
+    ("Sky & Coral",      "#f1f6fc", "#dce8f6", "#c6d8ef", "#1d4f91", "#143a6b", "#b2432c", "#933522", "#e0a33a", "#1f2a3a", "#45556b"),
+    ("Rose & Teal",      "#fdf3f3", "#f6dfdf", "#eecaca", "#8e2f4a", "#6b2238", "#2c6b68", "#1f4e4c", "#c98a5a", "#3a2429", "#6a4b52"),
+    ("Lavender & Gold",  "#f6f3fb", "#e7e0f5", "#d7ccee", "#4b2e83", "#37215f", "#a06c12", "#835810", "#c9a35f", "#2c2440", "#574c6b"),
+    ("Sand & Terracotta","#fcf2e9", "#f4ddc8", "#ecc7a8", "#9c3d1f", "#7a2f17", "#2f5d50", "#23463c", "#d49a5a", "#3a2a20", "#6b5243"),
+    ("Dawn Navy",        "#eff3f9", "#dae3ef", "#c3d1e3", "#1b2f5b", "#121f3d", "#a87512", "#875e0f", "#d8a840", "#1c2333", "#46506a"),
+    ("Olive & Rust",     "#f6f7ec", "#e7ead1", "#d6dbb5", "#4f5d1c", "#3a4514", "#a3501e", "#86411a", "#c69246", "#2b2f1c", "#55593f"),
+    ("Aqua & Brick",     "#eff9f9", "#d6efef", "#bde4e4", "#0f6670", "#0a4b53", "#ad432b", "#8f3622", "#e09a4a", "#1d3033", "#46605f"),
+    ("Stone & Crimson",  "#f5f3f0", "#e5e1db", "#d3cdc4", "#2e2e2e", "#1a1a1a", "#a8322d", "#8a2925", "#c79a4a", "#252525", "#555048"),
+]
+def _rgb(h):
+    return ",".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+th = THEMES[(int(os.environ["THEME"]) if os.environ.get("THEME") else part - 1) % len(THEMES)]
+name, bg1, bg2, bg3, pri, prid, acc, accd, bar, txt, en = th
+cmap = {"#fbf3e3": bg1, "#f3e4c8": bg2, "#f3e6cf": bg2, "#ead5b0": bg3, "#2c6b68": pri, "#1f4e4c": prid,
+        "#a67c2e": acc, "#8a6521": accd, "#b8945a": bar, "%23b8945a": "%23" + bar[1:], "#c9a35f": bar,
+        "#8f6a2a": accd, "#3b3227": txt, "#6a5737": en,
+        "rgba(166,124,46,.22)": f"rgba({_rgb(acc)},.22)", "rgba(44,107,104,.28)": f"rgba({_rgb(pri)},.28)"}
+index = re.sub("|".join(re.escape(k) for k in sorted(cmap, key=len, reverse=True)), lambda m: cmap[m.group(0)], index)
 open(f"{out_dir}/index.html", "w").write(index)
 shutil.copy("/home/user/hyperframes/ksa-laziness-shorts/part-01/hyperframes.json", f"{out_dir}/hyperframes.json")
-print(json.dumps({"id": spec["id"], "dur": dur, "beats": len(beats), "icons": [b["icon"] for b in beats]}, ensure_ascii=False))
+print(json.dumps({"id": spec["id"], "dur": dur, "theme": name, "beats": len(beats), "icons": [b["icon"] for b in beats]}, ensure_ascii=False))
