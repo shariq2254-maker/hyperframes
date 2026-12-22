@@ -366,13 +366,13 @@ for i, (kn, en, ml) in enumerate(qitems):
     qbody.append(vtag(f'q{i}-vo', f'q{i}', t_q + 0.5))
     s, e = r2(t_q), r2(t_q + d)
     t_q += d
-    big = len(ml) > 110
+    big = len(en) > 110
     qbody.append(
         f'    <div id="q{i}" class="clip abs" style="left:70px;top:{360 if big else 410}px;width:940px;height:{690 if big else 620}px" data-start="{s}" data-duration="{r2(e - s)}" data-track-index="4"><div class="ci">'
         f'<div class="note abs" style="left:0;top:0;width:940px;height:{680 if big else 600}px"></div>'
         f'<div class="abs tag red en" style="left:60px;top:-30px;font-size:40px">Q{i + 1}</div>'
-        f'<div class="abs ml" style="left:120px;top:60px;width:770px;font-size:{36 if big else 40 if len(ml) > 70 else 50}px;line-height:1.35;color:#151515">{E(ml)}</div>'
-        f'<div class="abs" style="left:120px;top:{370 if big else 330 if len(ml) > 70 else 300}px;width:770px"><div class="tag black en" style="font-size:28px;font-weight:500">{E(en)}</div><br><div class="tag yellow kn" style="font-size:28px;margin-top:10px">{E(kn)}</div></div>'
+        f'<div class="abs en" style="left:120px;top:60px;width:770px;font-size:{44 if big else 50 if len(en) > 60 else 58}px;line-height:1.22;color:#151515">{E(en)}</div>'
+        f'<div class="abs" style="left:120px;top:{350 if big else 330 if len(en) > 60 else 300}px;width:770px"><div class="tag yellow ml" style="font-size:28px">{E(ml)}</div><br><div class="tag white kn" style="font-size:28px;margin-top:10px">{E(kn)}</div></div>'
         f'</div></div>'
     )
     qjs.append(f'    pop("#q{i} .ci", {s}, {(-1.5 if i % 2 else 1.5)}); tl.to("#q{i} .ci", {{ scale: 1.03, duration: {r2(d - 0.8)}, ease: "none" }}, {r2(s + 0.4)}); out("#q{i} .ci", {e});')
@@ -382,7 +382,7 @@ c_e = r2(c_s + vlen('courage') + 1.3)
 qbody.append(vtag('q-cour-vo', 'courage', c_s + 0.4))
 qbody.append(
     f'    <div id="q-cour" class="clip abs center" style="top:520px" data-start="{c_s}" data-duration="{r2(c_e - c_s)}" data-track-index="4"><div class="ci">'
-    f'<div class="stamp" data-layout-allow-overlap style="display:inline-block;border-width:12px;padding:20px 40px"><div class="ml" style="font-size:64px">{E(c[2])}</div><div class="en" style="font-size:40px">{E(c[1].upper())}</div><div class="kn" style="font-size:40px">{E(c[0])}</div></div></div></div>'
+    f'<div class="stamp" data-layout-allow-overlap style="display:inline-block;border-width:12px;padding:20px 40px"><div class="en" style="font-size:64px">{E(c[1].upper())}</div><div class="ml" style="font-size:40px">{E(c[2])}</div><div class="kn" style="font-size:40px">{E(c[0])}</div></div></div></div>'
 )
 qjs.append(f'    stamp("#q-cour .ci", {c_s}, -5); out("#q-cour .ci", {c_e});')
 af = qs["afraid"]
@@ -391,10 +391,10 @@ QUEST = r2(af_s + vlen('afraid') + 2.0)
 qbody.append(vtag('q-af-vo', 'afraid', af_s + 0.5))
 qbody.append(
     f'    <div id="q-af" class="clip abs center" style="top:430px" data-start="{af_s}" data-duration="{r2(QUEST - af_s)}" data-track-index="4"><div class="ci">'
-    f'<div class="tag red" style="padding:26px 40px;max-width:900px"><div class="ml" style="font-size:60px">{E(af[2])}</div><div class="en" style="font-size:44px">{E(af[1].upper())}</div><div class="kn" style="font-size:44px">{E(af[0])}</div></div></div></div>'
+    f'<div class="tag red" style="padding:26px 40px;max-width:900px"><div class="en" style="font-size:60px">{E(af[1].upper())}</div><div class="ml" style="font-size:44px">{E(af[2])}</div><div class="kn" style="font-size:44px">{E(af[0])}</div></div></div></div>'
 )
 qjs.append(f'    stamp("#q-af .ci", {af_s}, -3);')
-q_head = '    <div id="q-head" class="abs center" style="top:300px"><div class="tag black" style="padding:8px 26px"><div class="ml" style="font-size:38px;color:#f6c935">അഫ്താബ് സർ, ഞങ്ങളുടെ ചോദ്യങ്ങൾ</div><div class="en" style="font-size:28px;color:#fff">AFTHAB SIR, OUR QUESTIONS</div></div></div>'
+q_head = '    <div id="q-head" class="abs center" style="top:300px"><div class="tag black" style="padding:8px 26px"><div class="en" style="font-size:40px;color:#f6c935">AFTHAB SIR, OUR QUESTIONS</div><div class="ml" style="font-size:28px;color:#fff">അഫ്താബ് സർ, ഞങ്ങളുടെ ചോദ്യങ്ങൾ</div></div></div>'
 quest_body = q_head + "\n" + "\n".join(qbody) + "\n" + frame_html("q", '<img class="pic" src="assets/afthab.jpg" alt="">', "Afthab Sir", "TARBIYA · MANGALORE VERSION")
 quest_js = '    pop("#q-head", 0, 0);\n' + "\n".join(qjs)
 
@@ -402,8 +402,8 @@ quest_js = '    pop("#q-head", 0, 0);\n' + "\n".join(qjs)
 END = r2(0.3 + vlen('answer') + 0.5 + vlen('lamp') + 1.5)
 an, lp = qs["answer"], qs["lamp"]
 end_body = f"""
-    <div id="e-a" class="abs center" style="top:380px"><div class="tag black" style="padding:20px 40px"><div class="ml" style="font-size:72px;color:#f6c935">{E(an[2])}</div><div class="en" style="font-size:44px;color:#fff">{E(an[1].upper())}</div><div class="kn" style="font-size:40px;color:#fff">{E(an[0])}</div></div></div>
-    <div id="e-b" class="abs center" style="top:760px"><div class="stamp" data-layout-allow-overlap style="display:inline-block;max-width:960px"><div class="ml" style="font-size:44px">{E(lp[2])}</div><div class="en" style="font-size:30px">{E(lp[1].upper())}</div><div class="kn" style="font-size:34px">{E(lp[0])}</div></div></div>
+    <div id="e-a" class="abs center" style="top:380px"><div class="tag black" style="padding:20px 40px"><div class="en" style="font-size:76px;color:#f6c935">{E(an[1].upper())}</div><div class="ml" style="font-size:40px;color:#fff;line-height:1.6">{E(an[2])}</div><div class="kn" style="font-size:38px;color:#fff;line-height:1.6;margin-top:6px">{E(an[0])}</div></div></div>
+    <div id="e-b" class="abs center" style="top:760px"><div class="stamp" data-layout-allow-overlap style="display:inline-block;max-width:960px"><div class="en" style="font-size:46px">{E(lp[1].upper())}</div><div class="ml" style="font-size:32px">{E(lp[2])}</div><div class="kn" style="font-size:32px">{E(lp[0])}</div></div></div>
 {frame_html("e", '<img class="pic" src="assets/afthab.jpg" alt="">', "Afthab Sir", "TARBIYA · MANGALORE VERSION")}"""
 LAMP_AT = r2(0.3 + vlen("answer") + 0.5)
 end_body += "\n" + vtag("e-vo1", "answer", 0.3) + ("\n" + vtag("e-vo2", "lamp", LAMP_AT) if has_voice("lamp") else "")
