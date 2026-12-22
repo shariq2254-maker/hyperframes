@@ -84,14 +84,16 @@ const plan = JSON.parse(readFileSync(args.cues, "utf8"));
 // The matte model punches holes in the speaker where a microphone crosses the face. Fill the
 // gaps that are both enclosed by the speaker and small, from the source picture.
 const fillHoles = (from, to, mono) => {
+  // WebM rounds times to 1 ms, so pair frames by number or the outline trails the picture.
+  const byFrame = "settb=1/30,setpts=N";
   const times = (name) => `${name},`.repeat(8);
   run("ffmpeg", [
     ...["-v", "error", "-y", "-i", source, "-c:v", "libvpx-vp9", "-i", from, "-filter_complex"],
-    `[1:v]alphaextract,format=gray,split=3[keep][a][b];
+    `[1:v]${byFrame},alphaextract,format=gray,split=3[keep][a][b];
      [a]scale=296:180,${times("dilation")}${times("erosion")}scale=${width}:${height},format=gray[closed];
      [b]pad=iw+4:ih+4:2:2:black,lut=y='if(gt(val,235),255,0)',floodfill=x=0:y=0:s0=0:d0=255,negate,crop=iw-4:ih-4:2:2,dilation,dilation,format=gray[holes];
      [closed][holes]blend=all_mode=darken[fill];[keep][fill]blend=all_mode=lighten[alpha];
-     [0:v]hue=s=0:enable='${mono.map(([a, z]) => `between(t,${a},${z})`).join("+") || 0}'[grey];[grey][alpha]alphamerge,format=yuva420p[out]`,
+     [0:v]${byFrame},hue=s=0:enable='${mono.map(([a, z]) => `between(t,${a},${z})`).join("+") || 0}'[grey];[grey][alpha]alphamerge,format=yuva420p[out]`,
     ...["-map", "[out]", "-an", "-c:v", "libvpx-vp9", "-crf", "20", "-b:v", "0", "-row-mt", "1"],
     ...["-deadline", "realtime", "-cpu-used", "6", "-g", "30", "-auto-alt-ref", "0", to],
   ]);
@@ -198,7 +200,7 @@ const built = cues.map((cue, i) => {
     spill = tones
       .map(
         ([, color], n) =>
-          `<div id="${id}-spill-${n}" class="spill" style="background:${tone(color)}"></div>`,
+          `<div id="${id}-spill-${n}" class="spill" data-layout-allow-occlusion style="background:${tone(color)}"></div>`,
       )
       .join("");
     tones.forEach(([at], n) => {
@@ -285,7 +287,7 @@ ${built.map((b) => b.html).join("\n")}
 <div class="pan front" data-layout-allow-overflow><video id="cutout" class="clip" src="assets/cutout.webm" ${timing} data-track-index="3" data-layout-allow-occlusion muted playsinline></video></div>
 ${built.map((b) => b.spill).join("\n")}
 </div>
-<div id="vignette"></div>
+<div id="vignette" data-layout-allow-occlusion></div>
 <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="${duration}" data-track-index="4" data-volume="${plan.effects ?? 0.7}"></audio>
 </div>
 <script>
