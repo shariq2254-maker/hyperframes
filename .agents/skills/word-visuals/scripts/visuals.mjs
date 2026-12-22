@@ -12,7 +12,7 @@ const lines = (text, size, gap, y, fill = "#111") => {
   return rows
     .map(
       (row, i) =>
-        `<text x="200" y="${top + i * gap}" font-size="${size}" fill="${fill}" text-anchor="middle" dominant-baseline="central" font-family="Oswald" font-weight="700" letter-spacing="1">${esc(row)}</text>`,
+        `<text x="200" y="${top + i * gap}" font-size="${size}" fill="${fill}" text-anchor="middle" dominant-baseline="central">${esc(row)}</text>`,
     )
     .join("");
 };

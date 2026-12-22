@@ -40,6 +40,7 @@ Write `cues.json`, one entry per idea:
 - Start on the word, or up to 0.2 s before. Never carry a visual across a camera cut: end it on the cut.
 - One idea at a time, on the side the speaker is not pointing to. Leave quiet stretches.
 - The cutout drops thin microphone arms, so in a shot with a side microphone keep visuals clear of the arm and do not use a full background.
+- Footage that already has graphics burned in: place yours to cover them, or skip that stretch. An arm that passed over an old graphic keeps its tint.
 - A new object: add a function to `scripts/visuals.mjs`.
 
 ## 3. Build, check, render
@@ -52,4 +53,4 @@ npx hyperframes snapshot --at 7.5,10.5,21
 npx hyperframes render --output out.mp4
 ```
 
-The first build makes the cutout, at a few frames a second on a CPU. Later builds reuse `project/assets/cutout.webm`, so changing cues is quick. Look at a snapshot of every cue before rendering.
+The first build makes the cutout, at a few frames a second on a CPU (about 10 minutes for a 50 s clip), and fills the holes the model leaves where a microphone crosses the face. Later builds reuse `project/assets/cutout.webm`, so changing cues is quick. Look at a snapshot of every cue before rendering.

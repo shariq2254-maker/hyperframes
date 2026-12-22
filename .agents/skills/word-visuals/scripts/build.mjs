@@ -77,12 +77,30 @@ const [width, height] = run("ffprobe", [
   .split(",")
   .map(Number);
 
+// The matte model punches holes in the speaker where a microphone crosses the face. Fill the
+// gaps that are both enclosed by the speaker and small, from the source picture.
+const fillHoles = (from, to) => {
+  const times = (name) => `${name},`.repeat(8);
+  run("ffmpeg", [
+    ...["-v", "error", "-y", "-i", source, "-c:v", "libvpx-vp9", "-i", from, "-filter_complex"],
+    `[1:v]alphaextract,format=gray,split=3[keep][a][b];
+     [a]scale=296:180,${times("dilation")}${times("erosion")}scale=${width}:${height},format=gray[closed];
+     [b]pad=iw+4:ih+4:2:2:black,lut=y='if(gt(val,235),255,0)',floodfill=x=0:y=0:s0=0:d0=255,negate,crop=iw-4:ih-4:2:2,dilation,dilation,format=gray[holes];
+     [closed][holes]blend=all_mode=darken[fill];[keep][fill]blend=all_mode=lighten[alpha];
+     [0:v][alpha]alphamerge,format=yuva420p[out]`,
+    ...["-map", "[out]", "-an", "-c:v", "libvpx-vp9", "-crf", "20", "-b:v", "0", "-row-mt", "1"],
+    ...["-deadline", "realtime", "-cpu-used", "6", "-g", "30", "-auto-alt-ref", "0", to],
+  ]);
+};
+
 const cutout = join(assets, "cutout.webm");
-if (args.cutout && resolve(args.cutout) !== cutout) copyFileSync(args.cutout, cutout);
-if (!existsSync(cutout))
-  run("npx", ["-y", "hyperframes", "remove-background", source, "-o", cutout], {
-    stdio: "inherit",
-  });
+if (args.cutout || !existsSync(cutout)) {
+  const raw = join(out, "cutout-raw.webm");
+  if (args.cutout) copyFileSync(args.cutout, raw);
+  else if (!existsSync(raw))
+    run("npx", ["-y", "hyperframes", "remove-background", source, "-o", raw], { stdio: "inherit" });
+  fillHoles(raw, cutout);
+}
 
 const gsap = join(assets, "gsap.min.js");
 if (!existsSync(gsap)) {
@@ -152,6 +170,7 @@ html, body { margin: 0; background: #000; }
 #cutout { z-index: 5; }
 .visual { position: absolute; }
 .fade, .art { width: 100%; height: 100%; }
+.visual text { font-family: Oswald; font-weight: 700; letter-spacing: 1px; }
 </style>
 </head>
 <body>
