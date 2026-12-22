@@ -18,7 +18,13 @@ E = html.escape
 import wave as _wave
 
 
+def has_voice(k):
+    return os.path.exists(os.path.join(ROOT, "assets", "voice", f"{k}.wav"))
+
+
 def vlen(k):
+    if not has_voice(k):
+        return 3.0  # no recording yet: hold the card this long, silent
     w = _wave.open(os.path.join(ROOT, "assets", "voice", f"{k}.wav"))
     return w.getnframes() / w.getframerate()
 
@@ -400,7 +406,7 @@ end_body = f"""
     <div id="e-b" class="abs center" style="top:760px"><div class="stamp" data-layout-allow-overlap style="display:inline-block;max-width:960px"><div class="ml" style="font-size:44px">{E(lp[2])}</div><div class="en" style="font-size:30px">{E(lp[1].upper())}</div><div class="kn" style="font-size:34px">{E(lp[0])}</div></div></div>
 {frame_html("e", '<img class="pic" src="assets/afthab.jpg" alt="">', "Afthab Sir", "TARBIYA · MANGALORE VERSION")}"""
 LAMP_AT = r2(0.3 + vlen("answer") + 0.5)
-end_body += "\n" + vtag("e-vo1", "answer", 0.3) + "\n" + vtag("e-vo2", "lamp", LAMP_AT)
+end_body += "\n" + vtag("e-vo1", "answer", 0.3) + ("\n" + vtag("e-vo2", "lamp", LAMP_AT) if has_voice("lamp") else "")
 end_js = f'    stamp("#e-a", 0.1, -2); stamp("#e-b", {LAMP_AT - 0.2}, -4);'
 
 # ---------------------------------------------------------------- OUTRO (Mangalore Dawa Info end screen)
