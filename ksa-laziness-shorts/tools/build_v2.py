@@ -13,6 +13,7 @@ spec_path, out_dir, src, faces_path, assets_src = sys.argv[1:6]
 spec = json.load(open(spec_path))
 faces = json.load(open(faces_path))
 SERIES = os.environ.get("SERIES", "1") != "0"
+KANNADA = os.environ.get("KANNADA", "0") != "0"
 E = html.escape
 
 W, H = 1080, 1920
@@ -137,9 +138,29 @@ for j, b in enumerate(beats):
     b["s"], b["e"] = round(b["s"], 3), round(b["e"], 3)
 
 beat_html, beat_js = [], []
+def en_size(t, first):
+    n = len(t)
+    base = 92 if n <= 22 else 80 if n <= 34 else 70 if n <= 50 else 62 if n <= 70 else 54
+    return base + (6 if first and n <= 50 else 0)
 for j, b in enumerate(beats):
     color = "#2c6b68" if j % 2 == 0 else "#a67c2e"
     d = round(b["e"] - b["s"], 3)
+    if not KANNADA:
+        beat_html.append(f"""
+      <div class="beat clip" id="b{j}" data-start="{b['s']}" data-duration="{d}" data-track-index="2" data-layout-allow-safe-zone>
+        <div class="ico" id="b{j}-ico">{svg(b['icon'])}</div>
+        <div class="en big" id="b{j}-en" style="font-size:{en_size(b['en'], j == 0)}px;color:{color}">{E(b['en'])}</div>
+        <div class="bar" id="b{j}-bar"></div>
+      </div>""")
+        s = b["s"]
+        beat_js.append(f"""
+      tl.fromTo("#b{j}-ico", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }}, {s});
+      tl.fromTo("#b{j}-en", {{ y: 46, scale: 0.9, opacity: 0 }}, {{ y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }}, {s + 0.12:.3f});
+      tl.fromTo("#b{j}-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.45, ease: "power3.inOut" }}, {s + 0.3:.3f});""")
+        if j + 1 < len(beats):
+            beat_js.append(f"""
+      tl.to("#b{j} > *", {{ opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }}, {round(b['e'] - 0.24, 3)});""")
+        continue
     beat_html.append(f"""
       <div class="beat clip" id="b{j}" data-start="{b['s']}" data-duration="{d}" data-track-index="2" data-layout-allow-safe-zone>
         <div class="ico" id="b{j}-ico">{svg(b['icon'])}</div>
@@ -169,8 +190,8 @@ socials = (f'<span class="soc">{YT}{IG}<b>ALNOORMEDIAKSA</b></span>'
            f'<span class="soc">{FB}<b>KSA RIYADH UNIT</b></span>')
 
 series_tag = (f'<div id="series" class="clip" data-start="0" data-duration="{dur}" data-track-index="5" data-layout-allow-safe-zone>'
-              f'<span class="kn">ಸೋಮಾರಿತನ ಸರಣಿ · ಭಾಗ {part}</span><span class="dot"></span>'
-              f'<span class="lat">LAZINESS SERIES · PART {part}</span></div>') if SERIES else ""
+              + (f'<span class="kn">ಸೋಮಾರಿತನ ಸರಣಿ · ಭಾಗ {part}</span>' if KANNADA else f'<span class="kn lat-pill">LAZINESS SERIES</span>') + '<span class="dot"></span>'
+              + (f'<span class="lat">LAZINESS SERIES · PART {part}</span></div>' if KANNADA else f'<span class="lat lat-big">PART {part}</span></div>')) if SERIES else ""
 follow_at = round(min(dur * 0.55, dur - 1.5), 2)
 
 FONTS = """
@@ -208,6 +229,10 @@ index = f"""<!doctype html>
       .lead {{ font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 54px; line-height: 1.2; color: #3b3227; max-width: 900px; }}
       .tail {{ margin-top: 4px; }}
       .kw {{ font-family: "Anek Kannada", sans-serif; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; max-width: 920px; margin-top: 6px; }}
+      .en.big {{ font-weight: 800; line-height: 1.12; letter-spacing: -.01em; max-width: 920px; text-wrap: balance; }}
+      #series .lat-pill {{ font-family: "Archivo", sans-serif; font-size: 30px; letter-spacing: .08em; padding: 10px 24px; }}
+      #end-kn.lat {{ font-family: "Archivo", sans-serif; font-size: 58px; }}
+      #series .lat-big {{ font-size: 34px; }}
       .bar {{ width: 170px; height: 10px; border-radius: 6px; background: #b8945a; margin: 20px 0 18px; }}
       .en {{ font-family: "Archivo", sans-serif; font-weight: 800; font-size: 44px; line-height: 1.2; color: #1f4e4c; max-width: 900px; }}
       #vidbox {{ position: absolute; left: {(W - VID_W) // 2 - 7}px; top: 752px; width: {VID_W + 14}px; height: {VID_H + 14}px;
@@ -263,7 +288,7 @@ index = f"""<!doctype html>
       <div id="end" class="clip" data-start="{dur}" data-duration="{OUTRO}" data-track-index="4" data-layout-allow-safe-zone>
         <div class="pat"></div>
         <img id="end-logo" src="assets/ksa-logo-dark.png" alt="KSA Riyadh and KSA Youth" />
-        <div id="end-kn">ಈ ಸಂದೇಶವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</div>
+        <div id="end-kn"{"" if KANNADA else " class=\"lat\""}>{"ಈ ಸಂದೇಶವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ" if KANNADA else "Share this reminder"}</div>
         <div id="end-en">Follow KSA Youth · Alnoor Media</div>
         <div id="end-pill">Scan to follow us</div>
         <div id="end-qr"><img src="assets/ig-qr.png" alt="Instagram QR ALNOORMEDIAKSA" /></div>
