@@ -48,7 +48,7 @@ Write `cues.json`:
 - Start on the word, or up to 0.2 s before. Never carry a visual across a camera cut: end it on the cut.
 - One idea at a time, on the side the speaker is not pointing to.
 - The cutout drops thin microphone arms, so in a shot with a side microphone keep visuals clear of the arm and do not use `road`.
-- A new object: add a function to `scripts/visuals.mjs`. Bake costly textures to an image; live SVG noise is too slow.
+- A new object: add a function to `scripts/visuals.mjs`.
 
 ## 3. Build, check, render
 
@@ -60,4 +60,4 @@ npx hyperframes check --json
 npx hyperframes render --output out.mp4
 ```
 
-The first build makes the cutout, at a few frames a second on a CPU (about 10 minutes for a 50 s clip), and fills the holes the model leaves where a microphone crosses the face. Copy `assets/cutout.webm` into the second project to reuse it. Judge the picture from frames of the rendered file: `snapshot` can fire before the heavy layers have painted and show visuals missing.
+The first build makes the cutout, at a few frames a second on a CPU (about 10 minutes for a 50 s clip), and fills the holes the model leaves where a microphone crosses the face. Copy `assets/cutout.webm` into the second project to reuse it. Look at a snapshot of every cue (`npx hyperframes snapshot --at 7.5,10.5`) before the full render, and test a stretch with `render --start 6 --end 9`. A visual that is missing or frozen means a script error: an exception in one `onUpdate` stops every later tween in the timeline.

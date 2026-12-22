@@ -98,6 +98,8 @@ window.nightRoad = (canvas, { speed }) => {
     // Lamps and marker posts, far to near.
     for (let i = 9; i >= 0; i--) {
       const z = i * 13 - (dist % 13) + 1.6;
+      // A lamp behind the camera has a negative radius, which throws and stops the timeline.
+      if (z < 0.8) continue;
       const fade = Math.min(1, 1.25 - z / 118);
       if (fade <= 0) continue;
       for (const side of [-1, 1]) {
