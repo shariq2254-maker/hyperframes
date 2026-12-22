@@ -99,7 +99,7 @@ def pick_icon(text, i):
     return ["star", "bulb", "target", "heart"][i % 4]
 
 def svg(name):
-    return (f'<svg viewBox="0 0 24 24" width="72" height="72" fill="none" stroke="#fff" stroke-width="1.9" '
+    return (f'<svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="#fff" stroke-width="1.9" '
             f'stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
 
 # ---- beats ------------------------------------------------------------------
@@ -117,7 +117,7 @@ def split_kn(kn):
 
 def kw_size(word):
     n = len(word)
-    return 160 if n <= 6 else 132 if n <= 9 else 108 if n <= 13 else 88 if n <= 18 else 72
+    return 140 if n <= 6 else 116 if n <= 9 else 96 if n <= 13 else 80 if n <= 18 else 66
 
 TITLE_END = 2.8
 beats = []
@@ -143,20 +143,20 @@ for j, b in enumerate(beats):
     beat_html.append(f"""
       <div class="beat clip" id="b{j}" data-start="{b['s']}" data-duration="{d}" data-track-index="2" data-layout-allow-safe-zone>
         <div class="ico" id="b{j}-ico">{svg(b['icon'])}</div>
+        <div class="en" id="b{j}-en">{E(b['en'])}</div>
+        <div class="bar" id="b{j}-bar"></div>
         {f'<div class="lead" id="b{j}-lead">{E(b["lead"])}</div>' if b['lead'] else ''}
         <div class="kw" id="b{j}-kw" style="font-size:{kw_size(b['kw'])}px;color:{color}">{E(b['kw'])}</div>
         {f'<div class="lead tail" id="b{j}-tail">{E(b["tail"])}</div>' if b['tail'] else ''}
-        <div class="bar" id="b{j}-bar"></div>
-        <div class="en" id="b{j}-en">{E(b['en'])}</div>
       </div>""")
     s = b["s"]
     beat_js.append(f"""
       tl.fromTo("#b{j}-ico", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }}, {s});
-      {f'tl.fromTo("#b{j}-lead", {{ y: 24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }}, {s + 0.08:.3f});' if b['lead'] else ''}
-      tl.fromTo("#b{j}-kw", {{ y: 46, scale: 0.86, opacity: 0 }}, {{ y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }}, {s + 0.16:.3f});
-      {f'tl.fromTo("#b{j}-tail", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {s + 0.3:.3f});' if b['tail'] else ''}
-      tl.fromTo("#b{j}-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.45, ease: "power3.inOut" }}, {s + 0.3:.3f});
-      tl.fromTo("#b{j}-en", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }}, {s + 0.42:.3f});""")
+      {f'tl.fromTo("#b{j}-lead", {{ y: 24, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.34, ease: "power3.out" }}, {s + 0.22:.3f});' if b['lead'] else ''}
+      tl.fromTo("#b{j}-kw", {{ y: 46, scale: 0.86, opacity: 0 }}, {{ y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "power4.out" }}, {s + 0.3:.3f});
+      {f'tl.fromTo("#b{j}-tail", {{ y: 18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, {s + 0.42:.3f});' if b['tail'] else ''}
+      tl.fromTo("#b{j}-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.45, ease: "power3.inOut" }}, {s + 0.16:.3f});
+      tl.fromTo("#b{j}-en", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }}, {s + 0.08:.3f});""")
     if j + 1 < len(beats):
         beat_js.append(f"""
       tl.to("#b{j} > *", {{ opacity: 0, y: -20, duration: 0.18, ease: "power2.in", stagger: 0.02 }}, {round(b['e'] - 0.24, 3)});""")
@@ -197,23 +197,23 @@ index = f"""<!doctype html>
       #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden;
         background: radial-gradient(120% 70% at 50% 0%, #fbf3e3 0%, #f3e4c8 55%, #ead5b0 100%); }}
       #pattern {{ position: absolute; inset: 0; background-image: url("{PATTERN}"); background-size: 120px 120px; }}
-      #series {{ position: absolute; left: 0; top: 74px; width: {W}px; display: flex; justify-content: center; align-items: center; gap: 16px; }}
+      #series {{ position: absolute; left: 0; top: 54px; width: {W}px; display: flex; justify-content: center; align-items: center; gap: 16px; }}
       #series .kn {{ font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 34px; color: #fff; background: #2c6b68; padding: 10px 22px 6px; border-radius: 40px; }}
       #series .dot {{ width: 10px; height: 10px; border-radius: 50%; background: #b8945a; }}
       #series .lat {{ font-family: "Archivo", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: .12em; color: #2c6b68; }}
-      .beat {{ position: absolute; left: 80px; top: 150px; width: 920px; height: 840px;
+      .beat {{ position: absolute; left: 80px; top: 128px; width: 920px; height: 604px;
         display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }}
-      .ico {{ width: 136px; height: 136px; border-radius: 50%; background: #2c6b68; display: flex; align-items: center; justify-content: center;
-        box-shadow: 0 10px 24px rgba(44,107,104,.28); margin-bottom: 26px; }}
-      .lead {{ font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 62px; line-height: 1.2; color: #3b3227; max-width: 900px; }}
+      .ico {{ width: 104px; height: 104px; border-radius: 50%; background: #2c6b68; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 24px rgba(44,107,104,.28); margin-bottom: 18px; }}
+      .lead {{ font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 54px; line-height: 1.2; color: #3b3227; max-width: 900px; }}
       .tail {{ margin-top: 4px; }}
       .kw {{ font-family: "Anek Kannada", sans-serif; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; max-width: 920px; margin-top: 6px; }}
-      .bar {{ width: 170px; height: 10px; border-radius: 6px; background: #b8945a; margin: 26px 0 22px; }}
-      .en {{ font-family: "Archivo", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.25; color: #6a5737; max-width: 880px; }}
-      #vidbox {{ position: absolute; left: {(W - VID_W) // 2 - 7}px; top: 1022px; width: {VID_W + 14}px; height: {VID_H + 14}px;
+      .bar {{ width: 170px; height: 10px; border-radius: 6px; background: #b8945a; margin: 20px 0 18px; }}
+      .en {{ font-family: "Archivo", sans-serif; font-weight: 800; font-size: 44px; line-height: 1.2; color: #1f4e4c; max-width: 900px; }}
+      #vidbox {{ position: absolute; left: {(W - VID_W) // 2 - 7}px; top: 752px; width: {VID_W + 14}px; height: {VID_H + 14}px;
         border-radius: 30px; background: linear-gradient(135deg, #c9a35f, #8f6a2a); padding: 7px; box-shadow: 0 18px 40px rgba(80,55,20,.28); }}
-      #speaker {{ position: absolute; left: {(W - VID_W) // 2}px; top: 1029px; width: {VID_W}px; height: {VID_H}px; border-radius: 24px; object-fit: cover; }}
-      #card {{ position: absolute; left: 30px; top: 1648px; width: 1020px; height: 220px; }}
+      #speaker {{ position: absolute; left: {(W - VID_W) // 2}px; top: 759px; width: {VID_W}px; height: {VID_H}px; border-radius: 24px; object-fit: cover; }}
+      #card {{ position: absolute; left: 30px; top: 1378px; width: 1020px; height: 220px; }}
       #logo {{ position: absolute; left: 0; top: 0; width: 370px; height: 140px; }}
       #info {{ position: absolute; left: 390px; top: 2px; width: 630px; }}
       #name {{ font-family: "Archivo", sans-serif; font-weight: 800; font-size: 34px; color: #1f4e4c; white-space: nowrap; }}
@@ -228,7 +228,7 @@ index = f"""<!doctype html>
       #socials {{ position: absolute; left: 0; top: 162px; width: 1020px; display: flex; justify-content: center; gap: 56px; }}
       .soc {{ display: flex; align-items: center; gap: 6px; white-space: nowrap; }}
       .soc b {{ font-family: "Archivo", sans-serif; font-weight: 700; font-size: 28px; color: #3b3227; letter-spacing: .01em; margin-left: 4px; }}
-      #end {{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      #end {{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 190px; text-align: center;
         background: radial-gradient(120% 70% at 50% 0%, #fbf3e3 0%, #f3e4c8 55%, #ead5b0 100%); }}
       #end .pat {{ position: absolute; inset: 0; background-image: url("{PATTERN}"); background-size: 120px 120px; }}
       #end > *:not(.pat) {{ position: relative; }}
