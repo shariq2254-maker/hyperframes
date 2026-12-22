@@ -403,7 +403,7 @@ END = r2(0.3 + vlen('answer') + 0.5 + vlen('lamp') + 1.5)
 an, lp = qs["answer"], qs["lamp"]
 end_body = f"""
     <div id="e-a" class="abs center" style="top:380px"><div class="tag black" style="padding:20px 40px"><div class="en" style="font-size:76px;color:#f6c935">{E(an[1].upper())}</div><div class="ml" style="font-size:40px;color:#fff;line-height:1.6">{E(an[2])}</div><div class="kn" style="font-size:38px;color:#fff;line-height:1.6;margin-top:6px">{E(an[0])}</div></div></div>
-    <div id="e-b" class="abs center" style="top:760px"><div class="stamp" data-layout-allow-overlap style="display:inline-block;max-width:960px"><div class="en" style="font-size:46px">{E(lp[1].upper())}</div><div class="ml" style="font-size:32px">{E(lp[2])}</div><div class="kn" style="font-size:32px">{E(lp[0])}</div></div></div>
+    <div id="e-b" class="abs center" style="top:760px"><div class="stamp" data-layout-allow-overlap style="display:inline-block;max-width:960px"><div class="kn" style="font-size:54px;line-height:1.5">{E(lp[0])}</div></div></div>
 {frame_html("e", '<img class="pic" src="assets/afthab.jpg" alt="">', "Afthab Sir", "TARBIYA · MANGALORE VERSION")}"""
 LAMP_AT = r2(0.3 + vlen("answer") + 0.5)
 end_body += "\n" + vtag("e-vo1", "answer", 0.3) + ("\n" + vtag("e-vo2", "lamp", LAMP_AT) if has_voice("lamp") else "")
