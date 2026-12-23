@@ -14,6 +14,7 @@ spec = json.load(open(spec_path))
 faces = json.load(open(faces_path))
 SERIES = os.environ.get("SERIES", "1") != "0"
 KANNADA = os.environ.get("KANNADA", "0") != "0"
+KWMODE = os.environ.get("KWMODE", "1") != "0"
 E = html.escape
 
 W, H = 1080, 1920
@@ -130,14 +131,27 @@ for i, c in enumerate(spec["captions"]):
     e = min(float(c["e"]) - start, dur)
     if e - s < 0.9:
         continue
+    if KWMODE:
+        if not c.get("kw_en"):
+            continue
+        if c.get("ks") is not None:
+            s = max(float(c["ks"]) - start, TITLE_END)
     lead, kw, tail = split_kn(c["kn"])
-    beats.append({"s": s, "e": e, "lead": lead, "kw": kw, "tail": tail, "en": c["en"], "icon": pick_icon(c, i + 1)})
+    beats.append({"s": s, "e": e, "lead": lead, "kw": kw, "tail": tail, "en": c["en"], "kwen": c.get("kw_en", ""), "icon": pick_icon(c, i + 1)})
 # each beat runs until the next one starts (no empty gaps on the card)
 for j, b in enumerate(beats):
     b["e"] = beats[j + 1]["s"] if j + 1 < len(beats) else dur
     b["s"], b["e"] = round(b["s"], 3), round(b["e"], 3)
 
 beat_html, beat_js = [], []
+def kwen_size(t):
+    n = max(len(w) for w in t.split())
+    L = len(t)
+    if L <= 7: return 168
+    if L <= 11 and n <= 9: return 146
+    if n <= 9 and L <= 20: return 128
+    if n <= 11: return 112
+    return 96
 def en_size(t, first):
     n = len(t)
     base = 92 if n <= 22 else 80 if n <= 34 else 70 if n <= 50 else 62 if n <= 70 else 54
@@ -149,7 +163,7 @@ for j, b in enumerate(beats):
         beat_html.append(f"""
       <div class="beat clip" id="b{j}" data-start="{b['s']}" data-duration="{d}" data-track-index="2" data-layout-allow-safe-zone>
         <div class="ico" id="b{j}-ico">{svg(b['icon'])}</div>
-        <div class="en big" id="b{j}-en" style="font-size:{en_size(b['en'], j == 0)}px;color:{color}">{E(b['en'])}</div>
+        <div class="en big{' kwbig' if KWMODE and j else ''}" id="b{j}-en" style="font-size:{(kwen_size(b['kwen']) if KWMODE and j else en_size(b['en'], j == 0))}px;color:{color}">{E(b['kwen'] if KWMODE and j else b['en'])}</div>
         <div class="bar" id="b{j}-bar"></div>
       </div>""")
         s = b["s"]
@@ -229,6 +243,7 @@ index = f"""<!doctype html>
       .lead {{ font-family: "Anek Kannada", sans-serif; font-weight: 800; font-size: 54px; line-height: 1.2; color: #3b3227; max-width: 900px; }}
       .tail {{ margin-top: 4px; }}
       .kw {{ font-family: "Anek Kannada", sans-serif; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; max-width: 920px; margin-top: 6px; }}
+      .en.kwbig {{ text-transform: uppercase; line-height: 1.0; letter-spacing: -.015em; }}
       .en.big {{ font-weight: 800; line-height: 1.12; letter-spacing: -.01em; max-width: 920px; text-wrap: balance; }}
       #series .lat-pill {{ font-family: "Archivo", sans-serif; font-size: 30px; letter-spacing: .08em; padding: 10px 24px; }}
       #end-kn.lat {{ font-family: "Archivo", sans-serif; font-size: 58px; }}
